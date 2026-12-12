@@ -18,6 +18,7 @@
 #include <sista/api.h>
 #include <sista/sista.hpp>
 #include <stdexcept>
+#include <stdint.h>
 
 using namespace sista;
 
