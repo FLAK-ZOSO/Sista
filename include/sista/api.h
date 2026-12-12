@@ -22,6 +22,7 @@
 #pragma once
 
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -497,8 +498,8 @@ int sista_printSwappableFieldWithBorder(SwappableFieldHandler_t, BorderHandler_t
  *  \see sista::Coordinates
 */
 struct sista_Coordinates {
-    unsigned short y; /** y coordinate */
-    unsigned short x; /** x coordinate */
+    uint16_t y; /** y coordinate */
+    uint16_t x; /** x coordinate */
 };
 
 /** \struct sista_Pawn
@@ -743,7 +744,7 @@ CursorHandler_t sista_createCursor();
  *  \retval SISTA_OK On success.
  *  \retval SISTA_ERR_NULL_CURSOR If `cursor` is `NULL`.
 */
-int sista_moveCursor(CursorHandler_t, enum sista_MoveCursor, unsigned short);
+int sista_moveCursor(CursorHandler_t, enum sista_MoveCursor, uint16_t);
 /** \brief Moves the cursor to the specified coordinates.
  *  \param cursor The Cursor handler.
  *  \param y The y coordinate (row).
@@ -757,7 +758,7 @@ int sista_moveCursor(CursorHandler_t, enum sista_MoveCursor, unsigned short);
  *  \retval SISTA_OK On success.
  *  \retval SISTA_ERR_NULL_CURSOR If `cursor` is `NULL`.
 */
-int sista_cursorGoTo(CursorHandler_t, unsigned short, unsigned short);
+int sista_cursorGoTo(CursorHandler_t, uint16_t, uint16_t);
 /** \brief Moves the cursor to the specified coordinates.
  *  \param cursor The Cursor handler.
  *  \param coords The coordinates struct containing y and x.

@@ -18,12 +18,13 @@
 
 #include <utility>
 #include <functional>
+#include <stdint.h>
 
 namespace sista {
     /** \struct Coordinates
      *  \brief Represents 2D coordinates with x and y values.
      *
-     *  This struct encapsulates 2D coordinates using unsigned short integers for both
+     *  This struct encapsulates 16-bit unsigned coordinates for both
      *  the x (column) and y (row) values. It provides constructors, conversion methods,
      *  and overloaded operators for comparison and arithmetic operations.
      * 
@@ -34,8 +35,8 @@ namespace sista {
      *  \see toPair
     */
     struct Coordinates {
-        unsigned short y; /** y coordinate */
-        unsigned short x; /** x coordinate */
+        uint16_t y; /** y coordinate */
+        uint16_t x; /** x coordinate */
 
         /** \brief Default constructor initializing coordinates to (0,0). */
         Coordinates();
@@ -43,7 +44,7 @@ namespace sista {
          *  \param y_ The y coordinate (row).
          *  \param x_ The x coordinate (column).
         */
-        Coordinates(unsigned short, unsigned short);
+        Coordinates(uint16_t, uint16_t);
         /** \brief Creates a Coordinates instance from a std::pair.
          *  \param p A std::pair where first is y and second is x.
          *  \return A Coordinates instance with the specified y and x values.
@@ -54,7 +55,7 @@ namespace sista {
          *
          *  \see toPair
         */
-        static Coordinates fromPair(const std::pair<unsigned short, unsigned short>&);
+        static Coordinates fromPair(const std::pair<uint16_t, uint16_t>&);
         /** \brief Converts the Coordinates instance to a std::pair.
          *  \return A std::pair where first is y and second is x.
          *
@@ -64,7 +65,7 @@ namespace sista {
          *
          *  \see fromPair
         */
-        std::pair<unsigned short, unsigned short> toPair() const;
+        std::pair<uint16_t, uint16_t> toPair() const;
 
         /** \brief Equality operator.
          *  \param other The other Coordinates instance to compare with.
@@ -101,7 +102,7 @@ namespace sista {
          *  \return A new Coordinates instance with both coordinates multiplied by the scalar.
          *  \note This operation does not ensure that the resulting coordinates are within any specific bounds.
         */
-        Coordinates operator*(const unsigned short) const;
+        Coordinates operator*(const uint16_t) const;
         /** \brief Compound addition assignment operator.
          *  \param other The other Coordinates instance to add.
          *  \return A reference to the updated Coordinates instance.
