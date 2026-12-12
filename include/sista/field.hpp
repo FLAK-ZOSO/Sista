@@ -89,7 +89,7 @@ namespace sista {
          *  \param y The y coordinate (row).
          *  \param x The x coordinate (column).
         */
-        void cleanCoordinates(unsigned short, unsigned short) const;
+        void cleanCoordinates(uint16_t, uint16_t) const;
 
     public:
         /** \brief Clears the field by removing all Pawns and resetting the grid.
@@ -265,7 +265,7 @@ namespace sista {
          *  \see Coordinates
          *  \see validateCoordinates
         */
-        void movePawn(Pawn*, unsigned short, unsigned short);
+        void movePawn(Pawn*, uint16_t, uint16_t);
 
         /** \brief Moves a Pawn by a relative offset.
          *  \param pawn A pointer to the Pawn to move.
@@ -297,7 +297,7 @@ namespace sista {
          *  \see Coordinates
          *  \see validateCoordinates
         */
-        void movePawnBy(Pawn*, unsigned short, unsigned short);
+        void movePawnBy(Pawn*, uint16_t, uint16_t);
 
         // 🎮 movePawnBy() with arcade game effects on coordinates overflow
         /** \brief Moves a Pawn by a relative offset with specified effect on out-of-bounds coordinates.
@@ -373,7 +373,7 @@ namespace sista {
          *  \see getPawn
          *  \see movePawn
         */
-        void movePawnFromTo(unsigned short, unsigned short, unsigned short, unsigned short);
+        void movePawnFromTo(uint16_t, uint16_t, uint16_t, uint16_t);
 
         /** \brief Calculates the new coordinates of a Pawn after moving by a relative offset.
          *  \param pawn A pointer to the Pawn to calculate the new coordinates for.
@@ -443,7 +443,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        Pawn* getPawn(unsigned short, unsigned short) const;
+        Pawn* getPawn(uint16_t, uint16_t) const;
 
         /** \brief Checks if specified coordinates are occupied by a Pawn.
          *  \param coordinates The Coordinates to check.
@@ -473,7 +473,7 @@ namespace sista {
          *  \see isFree
          *  \see isOutOfBounds
         */
-        bool isOccupied(unsigned short, unsigned short) const;
+        bool isOccupied(uint16_t, uint16_t) const;
         /** \brief Checks if specified coordinates are occupied by a Pawn.
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -512,7 +512,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isFree
         */
-        bool isOutOfBounds(unsigned short, unsigned short) const;
+        bool isOutOfBounds(uint16_t, uint16_t) const;
         /** \brief Checks if specified coordinates are out of bounds.
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -555,7 +555,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        bool isFree(unsigned short, unsigned short) const;
+        bool isFree(uint16_t, uint16_t) const;
         /** \brief Checks if specified coordinates are free (not occupied by a Pawn).
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -600,7 +600,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        void validateCoordinates(unsigned short, unsigned short) const;
+        void validateCoordinates(uint16_t, uint16_t) const;
     };    
 
     /** \struct Path
@@ -804,7 +804,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        void movePawn(Pawn*, unsigned short, unsigned short); // movePawn - move a pawn to the coordinates
+        void movePawn(Pawn*, uint16_t, uint16_t); // movePawn - move a pawn to the coordinates
 
         /** \brief Adds a Pawn to the set of pawnsToSwap.
          *  \param pawn A pointer to the Pawn to add.

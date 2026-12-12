@@ -49,10 +49,10 @@ This header also contains the following functions:
     void resetAnsi();
     void setForegroundColor(const RGBColor&);
     void setBackgroundColor(const RGBColor&);
-    void setForegroundColor(unsigned short int, unsigned short int, unsigned short int);
-    void setBackgroundColor(unsigned short int, unsigned short int, unsigned short int);
-    void setForegroundColor(unsigned short int);
-    void setBackgroundColor(unsigned short int);
+    void setForegroundColor(uint16_t, uint16_t, uint16_t);
+    void setBackgroundColor(uint16_t, uint16_t, uint16_t);
+    void setForegroundColor(uint16_t);
+    void setBackgroundColor(uint16_t);
     void setScreenMode(ScreenMode);
     void unsetScreenMode(ScreenMode);
 
@@ -61,12 +61,12 @@ This header also contains the following struct used to represent a color in RGB 
 .. code-block:: cpp
 
     struct RGBColor {
-        unsigned short int red;
-        unsigned short int green;
-        unsigned short int blue;
+        uint16_t red;
+        uint16_t green;
+        uint16_t blue;
 
         RGBColor();
-        RGBColor(unsigned short int, unsigned short int, unsigned short int);
+        RGBColor(uint16_t, uint16_t, uint16_t);
     };
 
 This header also contains the following enums based on the `ANSI escape codes <https://en.wikipedia.org/wiki/ANSI_escape_code>`_
@@ -113,21 +113,21 @@ This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/coordin
 .. code-block:: cpp
 
     struct Coordinates { // 2D coordinates
-        unsigned short y; // y coordinate
-        unsigned short x; // x coordinate
+        uint16_t y; // y coordinate
+        uint16_t x; // x coordinate
 
         Coordinates();
-        Coordinates(unsigned short, unsigned short);
+        Coordinates(uint16_t, uint16_t);
 
-        static Coordinates fromPair(const std::pair<unsigned short, unsigned short>&);
-        std::pair<unsigned short, unsigned short> toPair() const;
+        static Coordinates fromPair(const std::pair<uint16_t, uint16_t>&);
+        std::pair<uint16_t, uint16_t> toPair() const;
 
         bool operator==(const Coordinates&) const;
         bool operator!=(const Coordinates&) const;
         bool operator<(const Coordinates&) const;
         Coordinates operator+(const Coordinates&) const;
         Coordinates operator-(const Coordinates&) const;
-        Coordinates operator*(const unsigned short) const;
+        Coordinates operator*(const uint16_t) const;
         Coordinates operator+=(const Coordinates&);
         Coordinates operator-=(const Coordinates&);
     };
@@ -168,18 +168,18 @@ This header also contains the following struct used to represent the cursor of t
 .. code-block:: cpp
 
     struct Cursor {
-        const static unsigned short int offset_y;
-        const static unsigned short int offset_x;
+        const static uint16_t offset_y;
+        const static uint16_t offset_x;
 
         Cursor();
         ~Cursor();
 
-        void goTo(unsigned short int, unsigned short int) const;
+        void goTo(uint16_t, uint16_t) const;
         void goTo(Coordinates) const;
 
         void eraseScreen(EraseScreen) const;
         void eraseLine(EraseLine) const;
-        void move(MoveCursor, unsigned short int) const;
+        void move(MoveCursor, uint16_t) const;
         void move(MoveCursorDEC) const;
         void move(MoveCursorSCO) const;
     };
@@ -239,7 +239,7 @@ This header also contains the following "abstract" class used to represent a fie
         void validateCoordinates(Coordinates&) const;
     };
 
-ℹ️ - All the methods with a ``Coordinates&`` argument can use a ``Coord`` typedef or two ``unsigned short`` instead.
+ℹ️ - All the methods with a ``Coordinates&`` argument can use a ``Coord`` typedef or two ``uint16_t`` instead.
 
 When using a ``SwappableField``, the movement of a ``Pawn`` can be queued using a ``Path`` object.
 

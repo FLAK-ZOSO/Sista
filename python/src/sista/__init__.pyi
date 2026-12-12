@@ -276,8 +276,8 @@ def create_coordinates(y: int, x: int) -> Capsule:
     creation and movement functions. Caller is responsible for freeing the
     capsule when no longer needed (the extension provides destructors).
 
-    :param y: Row index (unsigned short).
-    :param x: Column index (unsigned short).
+    :param y: Row index (uint16_t).
+    :param x: Column index (uint16_t).
     :return: Capsule wrapping a Coordinates struct.
     """
     ...

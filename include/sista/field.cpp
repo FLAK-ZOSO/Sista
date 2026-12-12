@@ -168,7 +168,7 @@ namespace sista {
         resetAnsi(); // Reset the settings for that cell
         std::cout << ' '; // Print a space to clear the cell
     }
-    void Field::cleanCoordinates(unsigned short y, unsigned short x) const { // Clean a cell from the matrix
+    void Field::cleanCoordinates(uint16_t y, uint16_t x) const { // Clean a cell from the matrix
         Coordinates coordinates(y, x);
         cleanCoordinates(coordinates);
     }
@@ -204,7 +204,7 @@ namespace sista {
         // Removal must take place *before* updating the coordinates, as it is based on these
         pawn->setCoordinates(coordinates);
     }
-    void Field::movePawn(Pawn* pawn, unsigned short y, unsigned short x) { // Move a pawn to the coordinates
+    void Field::movePawn(Pawn* pawn, uint16_t y, uint16_t x) { // Move a pawn to the coordinates
         Coordinates coordinates_(y, x);
         movePawn(pawn, coordinates_);
     }
@@ -213,7 +213,7 @@ namespace sista {
         Coordinates coordinates_ = pawn->getCoordinates() + coordinates;
         movePawn(pawn, coordinates_);
     }
-    void Field::movePawnBy(Pawn* pawn, unsigned short y, unsigned short x) {
+    void Field::movePawnBy(Pawn* pawn, uint16_t y, uint16_t x) {
         movePawn(pawn, pawn->getCoordinates().y + y, pawn->getCoordinates().x + x);
     }
 
@@ -265,7 +265,7 @@ namespace sista {
             throw std::invalid_argument("There is no pawn at the given coordinates.");
         movePawn(pawn, newCoordinates);
     }
-    void Field::movePawnFromTo(unsigned short y, unsigned short x, unsigned short newY, unsigned short newX) {
+    void Field::movePawnFromTo(uint16_t y, uint16_t x, uint16_t newY, uint16_t newX) {
         Pawn* pawn = getPawn(y, x);
         if (pawn == nullptr)
             throw std::invalid_argument("There is no pawn at the given coordinates.");
@@ -278,7 +278,7 @@ namespace sista {
         }
         return pawns[coordinates.y][coordinates.x].get(); // Return the pawn at the coordinates
     }
-    Pawn* Field::getPawn(unsigned short y, unsigned short x) const {
+    Pawn* Field::getPawn(uint16_t y, uint16_t x) const {
         if (isOutOfBounds(y, x)) {
             return nullptr;
         }
@@ -288,7 +288,7 @@ namespace sista {
     bool Field::isOccupied(const Coordinates& coordinates) const {
         return (getPawn(coordinates) != nullptr);
     }
-    bool Field::isOccupied(unsigned short y, unsigned short x) const {
+    bool Field::isOccupied(uint16_t y, uint16_t x) const {
         return (getPawn(y, x) != nullptr);
     }
     bool Field::isOccupied(short int y, short int x) const {
@@ -298,7 +298,7 @@ namespace sista {
     bool Field::isOutOfBounds(const Coordinates& coordinates) const {
         return (coordinates.y >= height || coordinates.x >= width); // Return if the coordinates are out of bounds
     }
-    bool Field::isOutOfBounds(unsigned short y, unsigned short x) const {
+    bool Field::isOutOfBounds(uint16_t y, uint16_t x) const {
         return  (y >= height || x >= width);
     }
     bool Field::isOutOfBounds(short int y, short int x) const {
@@ -308,7 +308,7 @@ namespace sista {
     bool Field::isFree(const Coordinates& coordinates) const {
         return !(isOutOfBounds(coordinates) || isOccupied(coordinates));
     }
-    bool Field::isFree(unsigned short y, unsigned short x) const {
+    bool Field::isFree(uint16_t y, uint16_t x) const {
         return !(isOutOfBounds(y, x) || isOccupied(y, x));
     }
     bool Field::isFree(short int y, short int x) const {
@@ -322,7 +322,7 @@ namespace sista {
         if (isOccupied(coordinates)) // If the coordinates are occupied
             throw std::invalid_argument("Coordinates are occupied");
     }
-    void Field::validateCoordinates(unsigned short y, unsigned short x) const {
+    void Field::validateCoordinates(uint16_t y, uint16_t x) const {
         if (isOutOfBounds(y, x))
             throw std::out_of_range("Coordinates are out of bounds");
         if (isOccupied(y, x))
@@ -394,7 +394,7 @@ namespace sista {
         pawnsCount[oldCoordinates.y][oldCoordinates.x]--;
         pawnsCount[coordinates.y][coordinates.x] = 1;
     }
-    void SwappableField::movePawn(Pawn* pawn, unsigned short y, unsigned short x) { // movePawn - move a pawn to the coordinates
+    void SwappableField::movePawn(Pawn* pawn, uint16_t y, uint16_t x) { // movePawn - move a pawn to the coordinates
         Coordinates coordinates_(y, x);
         movePawn(pawn, coordinates_);
     }

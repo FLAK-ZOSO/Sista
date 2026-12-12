@@ -517,11 +517,11 @@ py_sista_destroy_coordinates_capsule_destructor(PyObject*);
 */
 static PyObject*
 py_sista_create_coordinates(PyObject* self, PyObject* args) {
-    unsigned short y, x;
+    uint16_t y, x;
     if (!PyArg_ParseTuple(args, "HH", &y, &x)) {
         if (!PyErr_Occurred()) {
             PyErr_SetString(PyExc_TypeError,
-                            "Invalid arguments: expected two unsigned shorts (y, x)");
+                            "Invalid arguments: expected two uint16_ts (y, x)");
         }
         return NULL;
     }
@@ -664,7 +664,7 @@ Cursor_go_to(PyObject *self, PyObject *args)
         return NULL;
     }
     if (py_sista_raise_from_status(
-            sista_cursorGoTo(cursor, (unsigned short)y, (unsigned short)x),
+            sista_cursorGoTo(cursor, (uint16_t)y, (uint16_t)x),
             "Failed to move cursor") < 0) {
         return NULL;
     }
@@ -730,7 +730,7 @@ Cursor_move(PyObject *self, PyObject *args)
         return NULL;
     }
     if (py_sista_raise_from_status(
-            sista_moveCursor(cursor, (enum sista_MoveCursor)direction, (unsigned short)amount),
+            sista_moveCursor(cursor, (enum sista_MoveCursor)direction, (uint16_t)amount),
             "Failed to move cursor") < 0) {
         return NULL;
     }
@@ -1079,8 +1079,8 @@ Field_move_pawn(PyObject *self, PyObject *args)
     }
 
     struct sista_Coordinates destination = {
-        .y = (unsigned short)y,
-        .x = (unsigned short)x
+        .y = (uint16_t)y,
+        .x = (uint16_t)x
     };
     if (py_sista_raise_from_status(sista_movePawn(field, pawn, destination), "Failed to move pawn") < 0) {
         return NULL;
