@@ -230,8 +230,8 @@ This header also contains the following "abstract" class used to represent a fie
         void movePawnBy(Pawn*, Coordinates&, bool);
         void movePawnFromTo(Coordinates&, Coordinates&);
 
-        Coordinates movingByCoordinates(Pawn*, short int, short int);
-        Coordinates movingByCoordinates(Pawn*, short int, short int, Effect);
+        Coordinates movingByCoordinates(Pawn*, int16_t, int16_t);
+        Coordinates movingByCoordinates(Pawn*, int16_t, int16_t, Effect);
 
         bool isOccupied(Coordinates&) const;
         bool isOutOfBounds(Coordinates&) const;
@@ -264,9 +264,9 @@ Then the ``SwappableField`` class can be used to represent a field with some use
     
     class SwappableField: public Field {
     private:
-        std::vector<std::vector<short int>> pawnsCount;
+        std::vector<std::vector<int16_t>> pawnsCount;
         std::vector<Path> pawnsToSwap;
-        Coordinates firstInvalidCell(std::vector<std::vector<short int>>&);
+        Coordinates firstInvalidCell(std::vector<std::vector<int16_t>>&);
     
     public:
         SwappableField(int, int);
