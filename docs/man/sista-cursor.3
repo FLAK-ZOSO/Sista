@@ -10,13 +10,13 @@ Sista C++ library (libSista, \fI-lSista\fP)
 .B "void sista::clearScreen(bool spaces = true);"
 .B "sista::Cursor::Cursor();"
 .B "sista::Cursor::~Cursor();"
-.B "void sista::Cursor::goTo(unsigned short y, unsigned short x) const;"
+.B "void sista::Cursor::goTo(uint16_t y, uint16_t x) const;"
 .B "void sista::Cursor::goTo(Coordinates position) const;"
 .B "void sista::Cursor::eraseScreen(EraseScreen mode) const;"
 .B "void sista::Cursor::eraseLine(EraseLine mode,"
 .B "                              bool move_cursor = true) const;"
 .B "void sista::Cursor::move(MoveCursor direction,"
-.B "                         unsigned short amount) const;"
+.B "                         uint16_t amount) const;"
 .fi
 .SH DESCRIPTION
 .B clearScreen()
