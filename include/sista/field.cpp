@@ -345,7 +345,7 @@ namespace sista {
     bool Path::operator==(const Path& other) const { // operator== - check if two paths are equal (both begin and end coordinates are the same, ignores priority and pawn)
         return (this->begin == other.begin && this->end == other.end);
     }
-    long long int Path::current_priority = 0; // priority - priority of the current Path
+    int64_t Path::current_priority = 0; // priority - priority of the current Path
 
 
     Coordinates SwappableField::firstInvalidCell(std::map<Coordinates, int16_t>& pawnsCount_) const { // lowerBound - find the first cell with a value >= value

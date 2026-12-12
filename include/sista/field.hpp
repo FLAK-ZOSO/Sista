@@ -619,7 +619,7 @@ namespace sista {
      *  \see Pawn
     */
     struct Path {
-        static long long int current_priority; /** Static counter to assign unique priorities to new paths. */
+        static int64_t current_priority; /** Static counter to assign unique priorities to new paths. */
         int priority; /** priority - priority of the path (lower number = higher priority) */
         Coordinates begin; /** begin - starting coordinates of the path */
         Coordinates end; /** end - ending coordinates of the path */
