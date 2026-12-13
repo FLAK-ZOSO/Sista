@@ -26,7 +26,7 @@
 #include "ansi.hpp"
 #include <iostream>
 #include <sstream>
-#include <cstdint>
+#include <cstddef>
 
 
 namespace sista {
@@ -165,7 +165,7 @@ namespace sista {
             setAttribute(std::get<Attribute>(attribute));
         } else {
             const auto& attrs = std::get<std::bitset<10>>(attribute);
-            for (size_t i = 0; i < attrs.size(); ++i) {
+            for (std::size_t i = 0; i < attrs.size(); ++i) {
                 if (attrs.test(i)) {
                     setAttribute(static_cast<Attribute>(i));
                 }
@@ -187,7 +187,7 @@ namespace sista {
             resetAttribute(std::get<Attribute>(attribute));
         } else {
             const auto& attrs = std::get<std::bitset<10>>(attribute);
-            for (size_t i = 0; i < attrs.size(); ++i) {
+            for (std::size_t i = 0; i < attrs.size(); ++i) {
                 if (attrs.test(i)) {
                     resetAttribute(static_cast<Attribute>(i));
                 }
