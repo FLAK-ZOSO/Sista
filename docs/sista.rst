@@ -113,21 +113,21 @@ This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/coordin
 .. code-block:: cpp
 
     struct Coordinates { // 2D coordinates
-        std::uint16_t y; // y coordinate
-        std::uint16_t x; // x coordinate
+        unsigned short y; // y coordinate
+        unsigned short x; // x coordinate
 
         Coordinates();
-        Coordinates(std::uint16_t, std::uint16_t);
+        Coordinates(unsigned short, unsigned short);
 
-        static Coordinates fromPair(const std::pair<std::uint16_t, std::uint16_t>&);
-        std::pair<std::uint16_t, std::uint16_t> toPair() const;
+        static Coordinates fromPair(const std::pair<unsigned short, unsigned short>&);
+        std::pair<unsigned short, unsigned short> toPair() const;
 
         bool operator==(const Coordinates&) const;
         bool operator!=(const Coordinates&) const;
         bool operator<(const Coordinates&) const;
         Coordinates operator+(const Coordinates&) const;
         Coordinates operator-(const Coordinates&) const;
-        Coordinates operator*(const std::uint16_t) const;
+        Coordinates operator*(const unsigned short) const;
         Coordinates operator+=(const Coordinates&);
         Coordinates operator-=(const Coordinates&);
     };
@@ -168,18 +168,18 @@ This header also contains the following struct used to represent the cursor of t
 .. code-block:: cpp
 
     struct Cursor {
-        const static std::uint16_t offset_y;
-        const static std::uint16_t offset_x;
+        const static unsigned short offset_y;
+        const static unsigned short offset_x;
 
         Cursor();
         ~Cursor();
 
-        void goTo(std::uint16_t, std::uint16_t) const;
+        void goTo(unsigned short, unsigned short) const;
         void goTo(Coordinates) const;
 
         void eraseScreen(EraseScreen) const;
         void eraseLine(EraseLine, bool move_cursor = true) const;
-        void move(MoveCursor, std::uint16_t) const;
+        void move(MoveCursor, unsigned short) const;
         void move(MoveCursorDEC) const;
         void move(MoveCursorSCO) const;
     };
@@ -198,9 +198,9 @@ This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/field.h
         MATRIX = 1 // Classic C style matrix effect when a coordinate overflows
     };
 
-The ``Field`` constructor takes a width and height as ``std::int32_t`` values. Each dimension must be between 1 and 65536 inclusive. Positions are represented by ``Coordinates`` or, for the overloads that accept separate coordinates, ``std::uint16_t`` values. Relative movement with an ``Effect`` accepts ``std::int32_t`` offsets. The ``movingByCoordinates`` methods also accept ``std::int32_t`` offsets.
+The ``Field`` constructor takes a width and height as ``int`` values. Each dimension must be between 1 and 65536 inclusive. Positions are represented by ``Coordinates`` or, for the overloads that accept separate coordinates, ``unsigned short`` values. Relative movement with an ``Effect`` accepts ``short int`` offsets. The ``movingByCoordinates`` methods also accept ``short int`` offsets.
 
-``Path`` stores its priority and its static priority counter as ``std::int64_t``. ``SwappableField`` derives from ``Field`` and supports queuing paths and resolving conflicts before applying swaps. See the public headers for the complete declarations.
+``Path`` stores its priority as ``int`` and its static priority counter as ``long long int``. ``SwappableField`` derives from ``Field`` and supports queuing paths and resolving conflicts before applying swaps. See the public headers for the complete declarations.
 
 ``pawn.hpp``
 ================

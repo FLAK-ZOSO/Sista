@@ -468,7 +468,7 @@ extern "C" {
         delete reinterpret_cast<sista::Cursor*>(cursor);
         return SISTA_OK;
     }
-    int sista_moveCursor(CursorHandler_t cursor, enum sista_MoveCursor direction, uint16_t amount) {
+    int sista_moveCursor(CursorHandler_t cursor, enum sista_MoveCursor direction, unsigned short amount) {
         sista_clear_last_error();
         if (cursor == nullptr) {
             sista_set_last_error(SISTA_ERR_NULL_CURSOR, "cursor is null");
@@ -479,7 +479,7 @@ extern "C" {
         );
         return SISTA_OK;
     }
-    int sista_cursorGoTo(CursorHandler_t cursor, uint16_t y, uint16_t x) {
+    int sista_cursorGoTo(CursorHandler_t cursor, unsigned short y, unsigned short x) {
         sista_clear_last_error();
         if (cursor == nullptr) {
             sista_set_last_error(SISTA_ERR_NULL_CURSOR, "cursor is null");

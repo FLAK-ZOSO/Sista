@@ -22,12 +22,12 @@
 
 namespace sista {
     Coordinates::Coordinates(): y(0), x(0) {} // Constructor
-    Coordinates::Coordinates(std::uint16_t y_, std::uint16_t x_): y(y_), x(x_) {} // Constructor
+    Coordinates::Coordinates(unsigned short y_, unsigned short x_): y(y_), x(x_) {} // Constructor
 
-    Coordinates Coordinates::fromPair(const std::pair<std::uint16_t, std::uint16_t>& p) {
+    Coordinates Coordinates::fromPair(const std::pair<unsigned short, unsigned short>& p) {
         return Coordinates(p.first, p.second);
     }
-    std::pair<std::uint16_t, std::uint16_t> Coordinates::toPair() const {
+    std::pair<unsigned short, unsigned short> Coordinates::toPair() const {
         return std::make_pair(y, x);
     }
 
@@ -48,7 +48,7 @@ namespace sista {
     Coordinates Coordinates::operator-(const Coordinates& other) const {
         return Coordinates(y - other.y, x - other.x);
     }
-    Coordinates Coordinates::operator*(const std::uint16_t multiplier) const {
+    Coordinates Coordinates::operator*(const unsigned short multiplier) const {
         return Coordinates(y*multiplier, x*multiplier);
     }
     Coordinates Coordinates::operator+=(const Coordinates& other) {

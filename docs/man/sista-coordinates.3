@@ -8,13 +8,13 @@ Sista C++ library (libSista, \fI-lSista\fP)
 .B #include <sista/coordinates.hpp>
 
 .B "struct sista::Coordinates {"
-.B "    std::uint16_t y;"
-.B "    std::uint16_t x;"
+.B "    unsigned short y;"
+.B "    unsigned short x;"
 .B "    Coordinates();"
-.B "    Coordinates(std::uint16_t y, std::uint16_t x);"
-.B "    static Coordinates fromPair(const std::pair<std::uint16_t,"
-.B "                              std::uint16_t> &pair);"
-.B "    std::pair<std::uint16_t, std::uint16_t> toPair() const;"
+.B "    Coordinates(unsigned short y, unsigned short x);"
+.B "    static Coordinates fromPair(const std::pair<unsigned short,"
+.B "                              unsigned short> &pair);"
+.B "    std::pair<unsigned short, unsigned short> toPair() const;"
 .B "};"
 .fi
 .SH DESCRIPTION

@@ -13,8 +13,8 @@ int main() {
     sista::Field field(3, 2);
     auto pawn = std::make_shared<sista::Pawn>('X', sista::Coordinates(1, 1), sista::ANSISettings());
     field.addPawn(pawn);
-    const auto hi = std::numeric_limits<std::int32_t>::max();
-    const auto lo = std::numeric_limits<std::int32_t>::min();
+    const auto hi = std::numeric_limits<short>::max();
+    const auto lo = std::numeric_limits<short>::min();
     auto wrapped = field.movingByCoordinates(pawn.get(), hi, hi, sista::Effect::PACMAN);
     if (wrapped != sista::Coordinates(0, 2)) return 1;
     wrapped = field.movingByCoordinates(pawn.get(), lo, lo, sista::Effect::PACMAN);

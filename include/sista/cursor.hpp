@@ -86,7 +86,7 @@ namespace sista {
      *  This enum class defines various directions for moving the terminal cursor using ANSI escape codes.
      *  Each direction corresponds to a specific command character used in the escape sequences.
      *
-     *  \see Cursor::move(MoveCursor, std::uint16_t)
+     *  \see Cursor::move(MoveCursor, unsigned short)
     */
     enum class MoveCursor: char {
         UP = 'A',
@@ -137,8 +137,8 @@ namespace sista {
     */
     struct Cursor {
     private:
-        const static std::uint16_t offset_y;
-        const static std::uint16_t offset_x;
+        const static unsigned short offset_y;
+        const static unsigned short offset_x;
 
     public:
         /** \brief Constructor that hides the cursor. */
@@ -151,7 +151,7 @@ namespace sista {
          *  \param x_ The x coordinate (column).
          *  \note Values are emitted directly as terminal positions, without the field offsets.
         */
-        void goTo(std::uint16_t, std::uint16_t) const;
+        void goTo(unsigned short, unsigned short) const;
         /** \brief Moves the cursor to the specified Coordinates.
          *  \param coordinates_ A Coordinates instance specifying the (y, x) position.
          *  \note The predefined field offsets are added using wider arithmetic, so all
@@ -190,7 +190,7 @@ namespace sista {
          *
          *  \see MoveCursor
         */
-        void move(MoveCursor, std::uint16_t) const;
+        void move(MoveCursor, unsigned short) const;
         /** \brief Moves the cursor using DEC-specific commands.
          *  \param moveCursorDEC_ The MoveCursorDEC command to execute (save or restore cursor position).
          *
