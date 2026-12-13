@@ -210,7 +210,7 @@ void Field::rePrintPawn(Pawn* pawn) { // Print a pawn
 ```
 
 ```c++
-Coordinates operator*(const unsigned int16_t) const;
+Coordinates operator*(const unsigned short int) const;
 ```
 
 ## v`1.1.2`
@@ -318,10 +318,10 @@ void reset() {
 - Added 256 color support
 
 ```c++
-void setForegroundColor(unsigned int16_t color) {
+void setForegroundColor(unsigned short int color) {
     std::cout << CSI << "38;5;" << color << "m";
 }
-void setBackgroundColor(unsigned int16_t color) {
+void setBackgroundColor(unsigned short int color) {
     std::cout << CSI << "48;5;" << color << "m";
 }
 ```
@@ -329,10 +329,10 @@ void setBackgroundColor(unsigned int16_t color) {
 - Added 24-biit RGB color support
 
 ```c++
-void setForegroundColor(unsigned int16_t red, unsigned int16_t green, unsigned int16_t blue) {
+void setForegroundColor(unsigned short int red, unsigned short int green, unsigned short int blue) {
     std::cout << CSI << "38;2;" << red << ";" << green << ";" << blue << "m";
 }
-void setBackgroundColor(unsigned int16_t red, unsigned int16_t green, unsigned int16_t blue) {
+void setBackgroundColor(unsigned short int red, unsigned short int green, unsigned short int blue) {
     std::cout << CSI << "48;2;" << red << ";" << green << ";" << blue << "m";
 }
 ```
@@ -383,7 +383,7 @@ void eraseLine(EraseLine eraseLine_, bool moveCursor=true) {
     }
 }
 
-void move(MoveCursor moveCursor_, unsigned int16_t n=1) {
+void move(MoveCursor moveCursor_, unsigned short int n=1) {
     std::cout << CSI << n << (char)moveCursor_;
 }
 void move(MoveCursorDEC moveCursorDEC_) {
