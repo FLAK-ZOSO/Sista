@@ -118,11 +118,13 @@ all: build
 build: $(SHARED_TARGETS) libSista.a libSista_api.a
 
 check: build
-	$(MAKE) -C demo pawnsCountTest
+	$(MAKE) -C demo pawnsCountTest movement-offset-test
 ifeq ($(OS),Windows_NT)
 	demo\pawnsCountTest.exe
+	demo\movement-offset-test.exe
 else
 	./demo/pawnsCountTest
+	./demo/movement-offset-test
 endif
 
 test: check

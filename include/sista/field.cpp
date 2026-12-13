@@ -229,41 +229,7 @@ namespace sista {
         movePawnBy(pawn, coordinates.y, coordinates.x, effect);
     }
     void Field::movePawnBy(Pawn* pawn, std::int32_t y, std::int32_t x, Effect effect) {
-        std::int32_t y_ = static_cast<std::int32_t>(pawn->getCoordinates().y) + y;
-        std::int32_t x_ = static_cast<std::int32_t>(pawn->getCoordinates().x) + x;
-        if (!isOutOfBounds(y_, x_)) { // If the coordinates are not out of bounds...
-            movePawn(pawn, y_, x_); // ...no need to apply any effect
-        } else if (effect == Effect::PACMAN) { // If the effect is PACMAN...
-            // ...well, you know how Pac Man works
-            if (x_ < 0) {
-                x_ = width-1-(x_ % width);
-                if (x_ == width)
-                    x_ = width - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-            }
-            if (y_ < 0) {
-                y_ = height-1-(y_ % width);
-                if (y_ == height)
-                    y_ = height -1;
-            } else if (y_ >= height) {
-                y_ %= height;
-            }
-        } else if (effect == Effect::MATRIX) { // If the effect is MATRIX...
-            // ...the coordinates "wrap around" like in a classic C style matrix
-            std::int32_t y = y_;
-            std::int32_t x = x_;
-            if (x_ < 0) {
-                x_ = width+(x_ % width);
-                y_ = y + static_cast<std::int32_t>(x / width) - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-                y_ = y + static_cast<std::int32_t>(x / width);
-            }
-            // This [y_] could lead to a coordinate out of bounds...
-            validateCoordinates(y_, x_); // ...so we need to validate it
-        }
-        movePawn(pawn, y_, x_);
+        movePawn(pawn, movingByCoordinates(pawn, y, x, effect));
     }
 
     void Field::movePawnFromTo(const Coordinates& coordinates, const Coordinates& newCoordinates) {
@@ -416,48 +382,36 @@ namespace sista {
 
     // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
     Coordinates Field::movingByCoordinates(Pawn* pawn, std::int32_t y, std::int32_t x) const {
-        return Coordinates(pawn->getCoordinates().y + y, pawn->getCoordinates().x + x);
+        const std::int64_t row = static_cast<std::int64_t>(pawn->getCoordinates().y) + y;
+        const std::int64_t column = static_cast<std::int64_t>(pawn->getCoordinates().x) + x;
+        if (row < 0 || row >= height || column < 0 || column >= width)
+            throw std::out_of_range("Movement destination is out of bounds");
+        return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
     }
-    // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
     Coordinates Field::movingByCoordinates(Pawn* pawn, std::int32_t y, std::int32_t x, Effect effect) const {
-        std::int32_t y_ = static_cast<std::int32_t>(pawn->getCoordinates().y) + y;
-        std::int32_t x_ = static_cast<std::int32_t>(pawn->getCoordinates().x) + x;
-        if (!isOutOfBounds(y_, x_)) {
-            return Coordinates(y_, x_);
-        } else if (effect == Effect::PACMAN) {
-            if (x_ < 0) {
-                x_ = width-1-(x_ % width);
-                if (x_ == width)
-                    x_ = width - 1;
-            } else if (x_ >= width) {
-                x_ = abs(x_ % width);
-            }
-            if (y_ < 0) {
-                y_ = height-1-(y_ % width);
-                if (y_ == height)
-                    y_ = height -1;
-            } else if (y_ >= height) {
-                y_ = abs(y_ % height);
-            }
-            return Coordinates(y_, x_);
+        std::int64_t row = static_cast<std::int64_t>(pawn->getCoordinates().y) + y;
+        std::int64_t column = static_cast<std::int64_t>(pawn->getCoordinates().x) + x;
+        if (row >= 0 && row < height && column >= 0 && column < width)
+            return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
+
+        if (effect == Effect::PACMAN) {
+            row = ((row % height) + height) % height;
+            column = ((column % width) + width) % width;
         } else if (effect == Effect::MATRIX) {
-            std::int32_t y__ = y_;
-            std::int32_t x__ = x_;
-            if (x_ < 0) {
-                x_ = width+(x_ % width);
-                y_ = y__ + static_cast<std::int32_t>(x__ / width) - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-                y_ = y__ + static_cast<std::int32_t>(x__ / width);
+            // Floor division carries whole rows, including for negative columns.
+            std::int64_t rows = column / width;
+            column %= width;
+            if (column < 0) {
+                column += width;
+                --rows;
             }
-            // This [y_] could lead to a coordinate out of bounds...
-            if (!isOutOfBounds(y_, x_))
-                return Coordinates(y_, x_);
-            else
-                throw std::range_error("Invalid Coordinates, the movement is not possible");
+            row += rows;
         } else {
             throw std::range_error("Invalid Coordinates, the movement is not possible");
         }
+        if (row < 0 || row >= height || column < 0 || column >= width)
+            throw std::range_error("Invalid Coordinates, the movement is not possible");
+        return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
     }
 
     void SwappableField::addPawnToSwap(Pawn* pawn, const Coordinates& destination) { // addPawnToSwap - add a pawn to the pawnsToSwap

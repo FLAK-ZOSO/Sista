@@ -307,11 +307,11 @@ namespace sista {
          *  \param coordinates The relative Coordinates to move the Pawn by.
          *  \param effect The Effect to apply when the resulting coordinates are out of bounds.
          *
-         *  This method moves the specified Pawn by the given relative offset, applying the specified effect
-         *  if the resulting coordinates go out of bounds.
+         *  Calculates the destination with movingByCoordinates(), applying the specified
+         *  effect if it is out of bounds, then moves the Pawn to that destination.
          *
          *  \throws `std::invalid_argument` if the resulting coordinates are occupied by another Pawn after applying the effect.
-         *  \throws `std::out_of_range` if the effect is MATRIX and the resulting coordinates are out of bounds.
+         *  \throws `std::range_error` if MATRIX leaves the field or the effect is invalid for an out-of-bounds destination.
          *
          *  \note This method is just a convenience overload that deconstructs a Coordinates object internally and then calls movePawnBy(y,x).
          *
@@ -327,11 +327,11 @@ namespace sista {
          *  \param x The relative x offset (columns) to move the Pawn by.
          *  \param effect The Effect to apply when the resulting coordinates are out of bounds.
          *
-         *  This method moves the specified Pawn by the given relative offset, applying the specified effect
-         *  if the resulting coordinates go out of bounds.
+         *  Calculates the destination with movingByCoordinates(), applying the specified
+         *  effect if it is out of bounds, then moves the Pawn to that destination.
          *
          *  \throws `std::invalid_argument` if the resulting coordinates are occupied by another Pawn after applying the effect.
-         *  \throws `std::out_of_range` if the effect is MATRIX and the resulting coordinates are out of bounds.
+         *  \throws `std::range_error` if MATRIX leaves the field or the effect is invalid for an out-of-bounds destination.
          *
          *  \see Pawn
          *  \see Coordinates
@@ -383,8 +383,9 @@ namespace sista {
          *  \param x The relative x offset (columns) to move the Pawn by.
          *  \return The new Coordinates of the Pawn after applying the movement.
          *
-         *  This method calculates the new coordinates of the specified Pawn after moving it by the given relative offset.
-         *  It does not modify the Pawn's actual coordinates, it only computes and returns the new position.
+         *  The full range of each signed 32-bit offset is accepted. The calculation uses
+         *  wider intermediates and validates the destination before converting it to Coordinates.
+         *  It does not modify the Pawn's actual coordinates.
          *
          *  \throws `std::out_of_range` if the resulting coordinates are out of bounds.
          *
@@ -393,7 +394,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        Coordinates movingByCoordinates(Pawn*, std::int32_t, std::int32_t) const;        
+        Coordinates movingByCoordinates(Pawn*, std::int32_t, std::int32_t) const;
         /** \brief Calculates the new coordinates of a Pawn after moving by a relative offset with specified effect on out-of-bounds coordinates.
          *  \param pawn A pointer to the Pawn to calculate the new coordinates for.
          *  \param y The relative y offset (rows) to move the Pawn by.
@@ -402,9 +403,10 @@ namespace sista {
          *  \return The new Coordinates of the Pawn after applying the movement and effect.
          *
          *  This method calculates the new coordinates of the specified Pawn after moving it by the given relative offset.
-         *  If the resulting coordinates go out of bounds, the specified effect is applied to adjust them accordingly.
+         *  The full range of each signed 32-bit offset is accepted. Calculations use wider
+         *  intermediates. PACMAN wraps each axis; MATRIX carries columns into rows.
          *
-         *  \throws `std::out_of_range` if the resulting coordinates are out of bounds.
+         *  \throws `std::range_error` if MATRIX leaves the field or the effect is invalid for an out-of-bounds destination.
          *
          *  \note This method only calculates the new coordinates, it does not move the Pawn.
          *
