@@ -35,6 +35,7 @@
 #include <memory> // std::shared_ptr, std::move
 #include <map> // std::map
 #include <set> // std::set
+#include <cstdint>
 #include "pawn.hpp"
 #include "border.hpp"
 #include "cursor.hpp"
@@ -79,8 +80,8 @@ namespace sista {
         /** \brief 2D grid of shared pointers to Pawn objects. */
         std::vector<std::vector<std::shared_ptr<Pawn>>> pawns;
         Cursor cursor; /** Cursor object for terminal operations. */
-        int width; /** Width of the matrix */
-        int height; /** Height of the matrix */
+        int32_t width; /** Width of the matrix, limited by uint16_t coordinates */
+        int32_t height; /** Height of the matrix, limited by uint16_t coordinates */
 
         /** \brief Cleans the coordinates on screen by printing spaces.
          *  \param coordinates The Coordinates to clean.
@@ -108,7 +109,7 @@ namespace sista {
          *
          *  \see Cursor
         */
-        Field(int, int);
+        Field(int32_t, int32_t);
         /** \brief Destructor to clean up resources. */
         virtual ~Field() = default;
 
@@ -738,7 +739,7 @@ namespace sista {
          *
          *  \see Field
         */
-        SwappableField(int, int);
+        SwappableField(int32_t, int32_t);
         /** \brief Destructor to clean up resources. */
         ~SwappableField();
 

@@ -39,7 +39,7 @@ namespace sista {
         }
     }
 
-    Field::Field(int width_, int height_): width(width_), height(height_) { // Constructor
+    Field::Field(int32_t width_, int32_t height_): width(width_), height(height_) { // Constructor
         if (width_ <= 0 || height_ <= 0 ||
             width_ > static_cast<int>(std::numeric_limits<uint16_t>::max()) + 1 ||
             height_ > static_cast<int>(std::numeric_limits<uint16_t>::max()) + 1) {
@@ -366,7 +366,7 @@ namespace sista {
         throw std::runtime_error("No invalid cells found");
     }
 
-    SwappableField::SwappableField(int width, int height) : Field(width, height) {
+    SwappableField::SwappableField(int32_t width, int32_t height) : Field(width, height) {
         pawnsCount.resize(height);
         for (int y = 0; y < height; y++) {
             pawnsCount[y].resize(width);
