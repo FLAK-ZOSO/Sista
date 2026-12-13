@@ -80,8 +80,8 @@ namespace sista {
         /** \brief 2D grid of shared pointers to Pawn objects. */
         std::vector<std::vector<std::shared_ptr<Pawn>>> pawns;
         Cursor cursor; /** Cursor object for terminal operations. */
-        int32_t width; /** Width of the matrix, limited by uint16_t coordinates */
-        int32_t height; /** Height of the matrix, limited by uint16_t coordinates */
+        std::int32_t width; /** Width of the matrix, limited by std::uint16_t coordinates */
+        std::int32_t height; /** Height of the matrix, limited by std::uint16_t coordinates */
 
         /** \brief Cleans the coordinates on screen by printing spaces.
          *  \param coordinates The Coordinates to clean.
@@ -91,7 +91,7 @@ namespace sista {
          *  \param y The y coordinate (row).
          *  \param x The x coordinate (column).
         */
-        void cleanCoordinates(uint16_t, uint16_t) const;
+        void cleanCoordinates(std::uint16_t, std::uint16_t) const;
 
     public:
         /** \brief Clears the field by removing all Pawns and resetting the grid.
@@ -109,7 +109,7 @@ namespace sista {
          *
          *  \see Cursor
         */
-        Field(int32_t, int32_t);
+        Field(std::int32_t, std::int32_t);
         /** \brief Destructor to clean up resources. */
         virtual ~Field() = default;
 
@@ -267,7 +267,7 @@ namespace sista {
          *  \see Coordinates
          *  \see validateCoordinates
         */
-        void movePawn(Pawn*, uint16_t, uint16_t);
+        void movePawn(Pawn*, std::uint16_t, std::uint16_t);
 
         /** \brief Moves a Pawn by a relative offset.
          *  \param pawn A pointer to the Pawn to move.
@@ -299,7 +299,7 @@ namespace sista {
          *  \see Coordinates
          *  \see validateCoordinates
         */
-        void movePawnBy(Pawn*, uint16_t, uint16_t);
+        void movePawnBy(Pawn*, std::uint16_t, std::uint16_t);
 
         // 🎮 movePawnBy() with arcade game effects on coordinates overflow
         /** \brief Moves a Pawn by a relative offset with specified effect on out-of-bounds coordinates.
@@ -338,7 +338,7 @@ namespace sista {
          *  \see Effect
          *  \see validateCoordinates
         */
-        void movePawnBy(Pawn*, int32_t, int32_t, Effect);
+        void movePawnBy(Pawn*, std::int32_t, std::int32_t, Effect);
 
         /** \brief Moves a Pawn from one set of coordinates to another.
          *  \param coordinates The current Coordinates of the Pawn.
@@ -375,7 +375,7 @@ namespace sista {
          *  \see getPawn
          *  \see movePawn
         */
-        void movePawnFromTo(uint16_t, uint16_t, uint16_t, uint16_t);
+        void movePawnFromTo(std::uint16_t, std::uint16_t, std::uint16_t, std::uint16_t);
 
         /** \brief Calculates the new coordinates of a Pawn after moving by a relative offset.
          *  \param pawn A pointer to the Pawn to calculate the new coordinates for.
@@ -393,7 +393,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        Coordinates movingByCoordinates(Pawn*, int32_t, int32_t) const;        
+        Coordinates movingByCoordinates(Pawn*, std::int32_t, std::int32_t) const;        
         /** \brief Calculates the new coordinates of a Pawn after moving by a relative offset with specified effect on out-of-bounds coordinates.
          *  \param pawn A pointer to the Pawn to calculate the new coordinates for.
          *  \param y The relative y offset (rows) to move the Pawn by.
@@ -412,7 +412,7 @@ namespace sista {
          *  \see Coordinates
          *  \see Effect
         */
-        Coordinates movingByCoordinates(Pawn*, int32_t, int32_t, Effect) const; // movingByCoordinates - calculate the coordinates of a pawn after a movement
+        Coordinates movingByCoordinates(Pawn*, std::int32_t, std::int32_t, Effect) const; // movingByCoordinates - calculate the coordinates of a pawn after a movement
 
         /** \brief Gets the Pawn at specified coordinates.
          *  \param coordinates The Coordinates to get the Pawn from.
@@ -445,7 +445,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        Pawn* getPawn(uint16_t, uint16_t) const;
+        Pawn* getPawn(std::uint16_t, std::uint16_t) const;
 
         /** \brief Checks if specified coordinates are occupied by a Pawn.
          *  \param coordinates The Coordinates to check.
@@ -475,7 +475,7 @@ namespace sista {
          *  \see isFree
          *  \see isOutOfBounds
         */
-        bool isOccupied(uint16_t, uint16_t) const;
+        bool isOccupied(std::uint16_t, std::uint16_t) const;
         /** \brief Checks if specified coordinates are occupied by a Pawn.
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -490,7 +490,7 @@ namespace sista {
          *  \see isFree
          *  \see isOutOfBounds
         */
-        bool isOccupied(int32_t, int32_t) const;
+        bool isOccupied(std::int32_t, std::int32_t) const;
 
         /** \brief Checks if specified coordinates are out of bounds.
          *  \param coordinates The Coordinates to check.
@@ -514,7 +514,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isFree
         */
-        bool isOutOfBounds(uint16_t, uint16_t) const;
+        bool isOutOfBounds(std::uint16_t, std::uint16_t) const;
         /** \brief Checks if specified coordinates are out of bounds.
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -527,7 +527,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isFree
         */
-        bool isOutOfBounds(int32_t, int32_t) const;
+        bool isOutOfBounds(std::int32_t, std::int32_t) const;
 
         /** \brief Checks if specified coordinates are free (not occupied by a Pawn).
          *  \param coordinates The Coordinates to check.
@@ -557,7 +557,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        bool isFree(uint16_t, uint16_t) const;
+        bool isFree(std::uint16_t, std::uint16_t) const;
         /** \brief Checks if specified coordinates are free (not occupied by a Pawn).
          *  \param y The y coordinate (row) to check.
          *  \param x The x coordinate (column) to check.
@@ -572,7 +572,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        bool isFree(int32_t, int32_t) const;
+        bool isFree(std::int32_t, std::int32_t) const;
 
         /** \brief Validates that the given coordinates are within bounds and not occupied.
          *  \param coordinates The Coordinates to validate.
@@ -602,7 +602,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        void validateCoordinates(uint16_t, uint16_t) const;
+        void validateCoordinates(std::uint16_t, std::uint16_t) const;
     };    
 
     /** \struct Path
@@ -621,8 +621,8 @@ namespace sista {
      *  \see Pawn
     */
     struct Path {
-        static int64_t current_priority; /** Static counter to assign unique priorities to new paths. */
-        int64_t priority; /** priority - priority of the path (lower number = higher priority) */
+        static std::int64_t current_priority; /** Static counter to assign unique priorities to new paths. */
+        std::int64_t priority; /** priority - priority of the path (lower number = higher priority) */
         Coordinates begin; /** begin - starting coordinates of the path */
         Coordinates end; /** end - ending coordinates of the path */
         Pawn* pawn; /** pawn - the pawn that is moving along the path */
@@ -713,11 +713,11 @@ namespace sista {
     class SwappableField final : public Field {
     private:
         /** \brief 2D grid [y][x] to track the number of Pawns at each position. */
-        std::vector<std::vector<int16_t>> pawnsCount;
+        std::vector<std::vector<std::int16_t>> pawnsCount;
         /** \brief Set of Paths representing Pawns that need to be swapped. */
         std::set<Path> pawnsToSwap;
         
-        Coordinates firstInvalidCell(std::map<Coordinates, int16_t>&) const; // firstInvalidCell - find the first cell with 2 or more pawns
+        Coordinates firstInvalidCell(std::map<Coordinates, std::int16_t>&) const; // firstInvalidCell - find the first cell with 2 or more pawns
 
         /** \brief Cleans the internal state of pawnsToSwap.
          *
@@ -739,7 +739,7 @@ namespace sista {
          *
          *  \see Field
         */
-        SwappableField(int32_t, int32_t);
+        SwappableField(std::int32_t, std::int32_t);
         /** \brief Destructor to clean up resources. */
         ~SwappableField();
 
@@ -806,7 +806,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        void movePawn(Pawn*, uint16_t, uint16_t); // movePawn - move a pawn to the coordinates
+        void movePawn(Pawn*, std::uint16_t, std::uint16_t); // movePawn - move a pawn to the coordinates
 
         /** \brief Adds a Pawn to the set of pawnsToSwap.
          *  \param pawn A pointer to the Pawn to add.
