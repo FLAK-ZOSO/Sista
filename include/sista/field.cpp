@@ -221,9 +221,9 @@ namespace sista {
     void Field::movePawnBy(Pawn* pawn, const Coordinates& coordinates, Effect effect) {
         movePawnBy(pawn, coordinates.y, coordinates.x, effect);
     }
-    void Field::movePawnBy(Pawn* pawn, int16_t y, int16_t x, Effect effect) {
-        int16_t y_ = pawn->getCoordinates().y + y;
-        int16_t x_ = pawn->getCoordinates().x + x;
+    void Field::movePawnBy(Pawn* pawn, int32_t y, int32_t x, Effect effect) {
+        int32_t y_ = static_cast<int32_t>(pawn->getCoordinates().y) + y;
+        int32_t x_ = static_cast<int32_t>(pawn->getCoordinates().x) + x;
         if (!isOutOfBounds(y_, x_)) { // If the coordinates are not out of bounds...
             movePawn(pawn, y_, x_); // ...no need to apply any effect
         } else if (effect == Effect::PACMAN) { // If the effect is PACMAN...
@@ -244,14 +244,14 @@ namespace sista {
             }
         } else if (effect == Effect::MATRIX) { // If the effect is MATRIX...
             // ...the coordinates "wrap around" like in a classic C style matrix
-            int16_t y = y_;
-            int16_t x = x_;
+            int32_t y = y_;
+            int32_t x = x_;
             if (x_ < 0) {
                 x_ = width+(x_ % width);
-                y_ = y + (int16_t)(x / width) - 1;
+                y_ = y + static_cast<int32_t>(x / width) - 1;
             } else if (x_ >= width) {
                 x_ %= width;
-                y_ = y + (int16_t)(x / width);
+                y_ = y + static_cast<int32_t>(x / width);
             }
             // This [y_] could lead to a coordinate out of bounds...
             validateCoordinates(y_, x_); // ...so we need to validate it
@@ -291,8 +291,11 @@ namespace sista {
     bool Field::isOccupied(uint16_t y, uint16_t x) const {
         return (getPawn(y, x) != nullptr);
     }
-    bool Field::isOccupied(int16_t y, int16_t x) const {
-        return (getPawn(y, x) != nullptr);
+    bool Field::isOccupied(int32_t y, int32_t x) const {
+        if (isOutOfBounds(y, x)) {
+            return false;
+        }
+        return isOccupied(static_cast<uint16_t>(y), static_cast<uint16_t>(x));
     }
 
     bool Field::isOutOfBounds(const Coordinates& coordinates) const {
@@ -301,7 +304,7 @@ namespace sista {
     bool Field::isOutOfBounds(uint16_t y, uint16_t x) const {
         return  (y >= height || x >= width);
     }
-    bool Field::isOutOfBounds(int16_t y, int16_t x) const {
+    bool Field::isOutOfBounds(int32_t y, int32_t x) const {
         return  (y < 0 || y >= height || x < 0 || x >= width);
     }
 
@@ -311,7 +314,7 @@ namespace sista {
     bool Field::isFree(uint16_t y, uint16_t x) const {
         return !(isOutOfBounds(y, x) || isOccupied(y, x));
     }
-    bool Field::isFree(int16_t y, int16_t x) const {
+    bool Field::isFree(int32_t y, int32_t x) const {
         return !(isOutOfBounds(y, x) || isOccupied(y, x));
     }
 
@@ -405,13 +408,13 @@ namespace sista {
     }
 
     // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
-    Coordinates Field::movingByCoordinates(Pawn* pawn, int16_t y, int16_t x) const {
+    Coordinates Field::movingByCoordinates(Pawn* pawn, int32_t y, int32_t x) const {
         return Coordinates(pawn->getCoordinates().y + y, pawn->getCoordinates().x + x);
     }
     // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
-    Coordinates Field::movingByCoordinates(Pawn* pawn, int16_t y, int16_t x, Effect effect) const {
-        int16_t y_ = pawn->getCoordinates().y + y;
-        int16_t x_ = pawn->getCoordinates().x + x;
+    Coordinates Field::movingByCoordinates(Pawn* pawn, int32_t y, int32_t x, Effect effect) const {
+        int32_t y_ = static_cast<int32_t>(pawn->getCoordinates().y) + y;
+        int32_t x_ = static_cast<int32_t>(pawn->getCoordinates().x) + x;
         if (!isOutOfBounds(y_, x_)) {
             return Coordinates(y_, x_);
         } else if (effect == Effect::PACMAN) {
@@ -431,14 +434,14 @@ namespace sista {
             }
             return Coordinates(y_, x_);
         } else if (effect == Effect::MATRIX) {
-            int16_t y__ = y_;
-            int16_t x__ = x_;
+            int32_t y__ = y_;
+            int32_t x__ = x_;
             if (x_ < 0) {
                 x_ = width+(x_ % width);
-                y_ = y__ + (int16_t)(x__ / width) - 1;
+                y_ = y__ + static_cast<int32_t>(x__ / width) - 1;
             } else if (x_ >= width) {
                 x_ %= width;
-                y_ = y__ + (int16_t)(x__ / width);
+                y_ = y__ + static_cast<int32_t>(x__ / width);
             }
             // This [y_] could lead to a coordinate out of bounds...
             if (!isOutOfBounds(y_, x_))
