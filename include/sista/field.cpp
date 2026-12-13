@@ -26,6 +26,8 @@
 #include <queue>
 #include <algorithm>
 #include <iostream>
+#include <stdexcept>
+#include <limits>
 
 namespace sista {
     void Field::clear() {
@@ -38,6 +40,11 @@ namespace sista {
     }
 
     Field::Field(int width_, int height_): width(width_), height(height_) { // Constructor
+        if (width_ <= 0 || height_ <= 0 ||
+            width_ > static_cast<int>(std::numeric_limits<uint16_t>::max()) + 1 ||
+            height_ > static_cast<int>(std::numeric_limits<uint16_t>::max()) + 1) {
+            throw std::invalid_argument("field dimensions must be between 1 and 65536");
+        }
         pawns.resize(height); // Resize the vector
         for (int i = 0; i < height; i++) // For each row
             pawns[i].resize(width); // Resize the vector

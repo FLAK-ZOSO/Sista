@@ -517,12 +517,16 @@ py_sista_destroy_coordinates_capsule_destructor(PyObject*);
 */
 static PyObject*
 py_sista_create_coordinates(PyObject* self, PyObject* args) {
-    uint16_t y, x;
-    if (!PyArg_ParseTuple(args, "HH", &y, &x)) {
+    Py_ssize_t y, x;
+    if (!PyArg_ParseTuple(args, "nn", &y, &x)) {
         if (!PyErr_Occurred()) {
             PyErr_SetString(PyExc_TypeError,
                             "Invalid arguments: expected two uint16_ts (y, x)");
         }
+        return NULL;
+    }
+    if (y < 0 || y > UINT16_MAX || x < 0 || x > UINT16_MAX) {
+        PyErr_SetString(PyExc_OverflowError, "coordinates must be between 0 and 65535");
         return NULL;
     }
 
@@ -535,8 +539,8 @@ py_sista_create_coordinates(PyObject* self, PyObject* args) {
         return NULL;
     }
 
-    coords->y = y;
-    coords->x = x;
+    coords->y = (uint16_t)y;
+    coords->x = (uint16_t)x;
 
     return PyCapsule_New((void*)coords, "sista_Coordinates",
                          (PyCapsule_Destructor)py_sista_destroy_coordinates_capsule_destructor);
@@ -658,6 +662,10 @@ Cursor_go_to(PyObject *self, PyObject *args)
         }
         return NULL;
     }
+    if (y < 0 || y > UINT16_MAX || x < 0 || x > UINT16_MAX) {
+        PyErr_SetString(PyExc_OverflowError, "coordinates must be between 0 and 65535");
+        return NULL;
+    }
     CursorHandler_t cursor = ((CursorObject*)self)->cursor;
     if (cursor == NULL) {
         PyErr_SetString(PyExc_ValueError, "Cursor object already destroyed");
@@ -722,6 +730,10 @@ Cursor_move(PyObject *self, PyObject *args)
         if (!PyErr_Occurred()) {
             PyErr_SetString(PyExc_TypeError, "Expected (direction: int, amount: int)");
         }
+        return NULL;
+    }
+    if (amount < 0 || amount > UINT16_MAX) {
+        PyErr_SetString(PyExc_OverflowError, "amount must be between 0 and 65535");
         return NULL;
     }
     CursorHandler_t cursor = ((CursorObject*)self)->cursor;
@@ -1065,6 +1077,10 @@ Field_move_pawn(PyObject *self, PyObject *args)
         if (!PyErr_Occurred()) {
             PyErr_SetString(PyExc_TypeError, "Expected (pawn, y: int, x: int)");
         }
+        return NULL;
+    }
+    if (y < 0 || y > UINT16_MAX || x < 0 || x > UINT16_MAX) {
+        PyErr_SetString(PyExc_OverflowError, "coordinates must be between 0 and 65535");
         return NULL;
     }
     PawnHandler_t pawn = py_sista_get_pawn_from_object(pawn_obj);
