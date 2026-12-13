@@ -149,12 +149,13 @@ namespace sista {
         /** \brief Moves the cursor to the specified (y, x) coordinates.
          *  \param y_ The y coordinate (row).
          *  \param x_ The x coordinate (column).
-         *  \note The coordinates are 0-based for this function and are absolute positions on the terminal.
+         *  \note Values are emitted directly as terminal positions, without the field offsets.
         */
         void goTo(std::uint16_t, std::uint16_t) const;
         /** \brief Moves the cursor to the specified Coordinates.
          *  \param coordinates_ A Coordinates instance specifying the (y, x) position.
-         *  \note The coordinates are adjusted by predefined offsets to account for terminal borders or margins.
+         *  \note The predefined field offsets are added using wider arithmetic, so all
+         *        16-bit coordinate values can be represented in the emitted terminal position.
          *  \see sista::Coordinates
         */
         void goTo(sista::Coordinates) const;

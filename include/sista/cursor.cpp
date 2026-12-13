@@ -43,7 +43,9 @@ namespace sista {
         std::cout << CSI << y_ << ";" << x_ << CHA;
     }
     void Cursor::goTo(sista::Coordinates coordinates_) const {
-        this->goTo(coordinates_.y + offset_y, coordinates_.x + offset_x);
+        // Preserve the full coordinate range when adding terminal offsets.
+        std::cout << CSI << (static_cast<std::uint32_t>(coordinates_.y) + offset_y)
+                  << ";" << (static_cast<std::uint32_t>(coordinates_.x) + offset_x) << CHA;
     }
 
     void Cursor::eraseScreen(EraseScreen eraseScreen_) const {
