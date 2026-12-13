@@ -26,6 +26,7 @@
 #include "ansi.hpp"
 #include <iostream>
 #include <sstream>
+#include <cstdint>
 
 
 namespace sista {
