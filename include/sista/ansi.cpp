@@ -27,6 +27,7 @@
 #include <iostream>
 #include <sstream>
 #include <cstddef>
+#include <cstdint>
 
 
 namespace sista {
@@ -63,14 +64,14 @@ namespace sista {
         setBackgroundColor(rgbcolor.red, rgbcolor.green, rgbcolor.blue);
     }
     void setForegroundColor(unsigned char red, unsigned char green, unsigned char blue) {
-        std::cout << CSI << "38;2;" << static_cast<int16_t>(red) << ";";
-        std::cout << static_cast<int16_t>(green) << ";";
-        std::cout << static_cast<int16_t>(blue) << "m";
+        std::cout << CSI << "38;2;" << static_cast<std::int16_t>(red) << ";";
+        std::cout << static_cast<std::int16_t>(green) << ";";
+        std::cout << static_cast<std::int16_t>(blue) << "m";
     }
     void setBackgroundColor(unsigned char red, unsigned char green, unsigned char blue) {
-        std::cout << CSI << "48;2;" << static_cast<int16_t>(red) << ";";
-        std::cout << static_cast<int16_t>(green) << ";";
-        std::cout << static_cast<int16_t>(blue) << "m";
+        std::cout << CSI << "48;2;" << static_cast<std::int16_t>(red) << ";";
+        std::cout << static_cast<std::int16_t>(green) << ";";
+        std::cout << static_cast<std::int16_t>(blue) << "m";
     }
     void setForegroundColor(unsigned char color) {
         std::cout << CSI << "38;5;" << color << "m";
@@ -90,30 +91,30 @@ namespace sista {
     }
     std::string fgColorStr(const RGBColor& color) {
         std::ostringstream oss;
-        oss << CSI << "38;2;" << static_cast<int16_t>(color.red) << ";"
-            << static_cast<int16_t>(color.green) << ";"
-            << static_cast<int16_t>(color.blue) << "m";
+        oss << CSI << "38;2;" << static_cast<std::int16_t>(color.red) << ";"
+            << static_cast<std::int16_t>(color.green) << ";"
+            << static_cast<std::int16_t>(color.blue) << "m";
         return oss.str();
     }
     std::string bgColorStr(const RGBColor& color) {
         std::ostringstream oss;
-        oss << CSI << "48;2;" << static_cast<int16_t>(color.red) << ";"
-            << static_cast<int16_t>(color.green) << ";"
-            << static_cast<int16_t>(color.blue) << "m";
+        oss << CSI << "48;2;" << static_cast<std::int16_t>(color.red) << ";"
+            << static_cast<std::int16_t>(color.green) << ";"
+            << static_cast<std::int16_t>(color.blue) << "m";
         return oss.str();
     }
     std::string fgColorStr(unsigned char red, unsigned char green, unsigned char blue) {
         std::ostringstream oss;
-        oss << CSI << "38;2;" << static_cast<int16_t>(red) << ";"
-            << static_cast<int16_t>(green) << ";"
-            << static_cast<int16_t>(blue) << "m";
+        oss << CSI << "38;2;" << static_cast<std::int16_t>(red) << ";"
+            << static_cast<std::int16_t>(green) << ";"
+            << static_cast<std::int16_t>(blue) << "m";
         return oss.str();
     }
     std::string bgColorStr(unsigned char red, unsigned char green, unsigned char blue) {
         std::ostringstream oss;
-        oss << CSI << "48;2;" << static_cast<int16_t>(red) << ";"
-            << static_cast<int16_t>(green) << ";"
-            << static_cast<int16_t>(blue) << "m";
+        oss << CSI << "48;2;" << static_cast<std::int16_t>(red) << ";"
+            << static_cast<std::int16_t>(green) << ";"
+            << static_cast<std::int16_t>(blue) << "m";
         return oss.str();
     }
 
