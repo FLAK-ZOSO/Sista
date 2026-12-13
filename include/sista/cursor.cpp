@@ -21,8 +21,8 @@
 #include <iostream>
 
 namespace sista {
-    const uint16_t Cursor::offset_y = 3; // Offset for the y coordinate (empyrical)
-    const uint16_t Cursor::offset_x = 2; // Offset for the x coordinate (empyrical)
+    const std::uint16_t Cursor::offset_y = 3; // Offset for the y coordinate (empyrical)
+    const std::uint16_t Cursor::offset_x = 2; // Offset for the x coordinate (empyrical)
 
     void clearScreen(bool spaces) {
         if (spaces) {
@@ -39,7 +39,7 @@ namespace sista {
         std::cout << SHOW_CURSOR;
     }
 
-    void Cursor::goTo(uint16_t y_, uint16_t x_) const {
+    void Cursor::goTo(std::uint16_t y_, std::uint16_t x_) const {
         std::cout << CSI << y_ << ";" << x_ << CHA;
     }
     void Cursor::goTo(sista::Coordinates coordinates_) const {
@@ -56,7 +56,7 @@ namespace sista {
         }
     }
 
-    void Cursor::move(MoveCursor moveCursor_, uint16_t n=1) const {
+    void Cursor::move(MoveCursor moveCursor_, std::uint16_t n=1) const {
         std::cout << CSI << n << static_cast<char>(moveCursor_);
     }
     void Cursor::move(MoveCursorDEC moveCursorDEC_) const {

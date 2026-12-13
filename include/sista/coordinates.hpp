@@ -35,8 +35,8 @@ namespace sista {
      *  \see toPair
     */
     struct Coordinates {
-        uint16_t y; /** y coordinate */
-        uint16_t x; /** x coordinate */
+        std::uint16_t y; /** y coordinate */
+        std::uint16_t x; /** x coordinate */
 
         /** \brief Default constructor initializing coordinates to (0,0). */
         Coordinates();
@@ -44,7 +44,7 @@ namespace sista {
          *  \param y_ The y coordinate (row).
          *  \param x_ The x coordinate (column).
         */
-        Coordinates(uint16_t, uint16_t);
+        Coordinates(std::uint16_t, std::uint16_t);
         /** \brief Creates a Coordinates instance from a std::pair.
          *  \param p A std::pair where first is y and second is x.
          *  \return A Coordinates instance with the specified y and x values.
@@ -55,7 +55,7 @@ namespace sista {
          *
          *  \see toPair
         */
-        static Coordinates fromPair(const std::pair<uint16_t, uint16_t>&);
+        static Coordinates fromPair(const std::pair<std::uint16_t, std::uint16_t>&);
         /** \brief Converts the Coordinates instance to a std::pair.
          *  \return A std::pair where first is y and second is x.
          *
@@ -65,7 +65,7 @@ namespace sista {
          *
          *  \see fromPair
         */
-        std::pair<uint16_t, uint16_t> toPair() const;
+        std::pair<std::uint16_t, std::uint16_t> toPair() const;
 
         /** \brief Equality operator.
          *  \param other The other Coordinates instance to compare with.
@@ -102,7 +102,7 @@ namespace sista {
          *  \return A new Coordinates instance with both coordinates multiplied by the scalar.
          *  \note This operation does not ensure that the resulting coordinates are within any specific bounds.
         */
-        Coordinates operator*(const uint16_t) const;
+        Coordinates operator*(const std::uint16_t) const;
         /** \brief Compound addition assignment operator.
          *  \param other The other Coordinates instance to add.
          *  \return A reference to the updated Coordinates instance.
