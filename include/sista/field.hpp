@@ -29,6 +29,7 @@
  *  \copyright GNU General Public License v3.0
  */
 #pragma once
+#include <stdint.h>
 
 #include <vector> // std::vector
 #include <memory> // std::shared_ptr, std::move
@@ -336,7 +337,7 @@ namespace sista {
          *  \see Effect
          *  \see validateCoordinates
         */
-        void movePawnBy(Pawn*, int16_t, int16_t, Effect);
+        void movePawnBy(Pawn*, int32_t, int32_t, Effect);
 
         /** \brief Moves a Pawn from one set of coordinates to another.
          *  \param coordinates The current Coordinates of the Pawn.
@@ -391,7 +392,7 @@ namespace sista {
          *  \see Pawn
          *  \see Coordinates
         */
-        Coordinates movingByCoordinates(Pawn*, int16_t, int16_t) const;        
+        Coordinates movingByCoordinates(Pawn*, int32_t, int32_t) const;        
         /** \brief Calculates the new coordinates of a Pawn after moving by a relative offset with specified effect on out-of-bounds coordinates.
          *  \param pawn A pointer to the Pawn to calculate the new coordinates for.
          *  \param y The relative y offset (rows) to move the Pawn by.
@@ -410,7 +411,7 @@ namespace sista {
          *  \see Coordinates
          *  \see Effect
         */
-        Coordinates movingByCoordinates(Pawn*, int16_t, int16_t, Effect) const; // movingByCoordinates - calculate the coordinates of a pawn after a movement
+        Coordinates movingByCoordinates(Pawn*, int32_t, int32_t, Effect) const; // movingByCoordinates - calculate the coordinates of a pawn after a movement
 
         /** \brief Gets the Pawn at specified coordinates.
          *  \param coordinates The Coordinates to get the Pawn from.
@@ -488,7 +489,7 @@ namespace sista {
          *  \see isFree
          *  \see isOutOfBounds
         */
-        bool isOccupied(int16_t, int16_t) const;
+        bool isOccupied(int32_t, int32_t) const;
 
         /** \brief Checks if specified coordinates are out of bounds.
          *  \param coordinates The Coordinates to check.
@@ -525,7 +526,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isFree
         */
-        bool isOutOfBounds(int16_t, int16_t) const;
+        bool isOutOfBounds(int32_t, int32_t) const;
 
         /** \brief Checks if specified coordinates are free (not occupied by a Pawn).
          *  \param coordinates The Coordinates to check.
@@ -570,7 +571,7 @@ namespace sista {
          *  \see isOccupied
          *  \see isOutOfBounds
         */
-        bool isFree(int16_t, int16_t) const;
+        bool isFree(int32_t, int32_t) const;
 
         /** \brief Validates that the given coordinates are within bounds and not occupied.
          *  \param coordinates The Coordinates to validate.
@@ -620,7 +621,7 @@ namespace sista {
     */
     struct Path {
         static int64_t current_priority; /** Static counter to assign unique priorities to new paths. */
-        int priority; /** priority - priority of the path (lower number = higher priority) */
+        int64_t priority; /** priority - priority of the path (lower number = higher priority) */
         Coordinates begin; /** begin - starting coordinates of the path */
         Coordinates end; /** end - ending coordinates of the path */
         Pawn* pawn; /** pawn - the pawn that is moving along the path */
