@@ -18,7 +18,7 @@
 
 #include <utility>
 #include <functional>
-#include <stdint.h>
+#include <cstdint>
 
 namespace sista {
     /** \struct Coordinates
