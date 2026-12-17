@@ -1,16 +1,16 @@
 <map id="include/sista/pawn.hpp" name="include/sista/pawn.hpp">
-<area shape="rect" id="Node000001" title="Pawn class header file." alt="" coords="191,5,361,31"/>
-<area shape="rect" id="Node000002" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="74,79,238,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,40,177,81,174,76,243,35"/>
-<area shape="rect" id="Node000004" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="193,152,359,177"/>
-<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="279,45,279,152,273,152,273,45"/>
-<area shape="rect" id="Node000007" href="$pawn_8cpp.html" title="Implementation of the Pawn class." alt="" coords="313,79,484,104"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="309,35,380,76,377,81,306,40"/>
-<area shape="rect" id="Node000003" href="$field_8cpp.html" title="Implementation of the field management functionalities of the Sista library." alt="" coords="5,152,168,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="137,116,100,154,96,150,133,112"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="189,109,258,149,255,154,186,113"/>
-<area shape="rect" id="Node000005" href="$api_8cpp.html" title="Implementation of the C API for Sista." alt="" coords="128,225,283,251"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="257,189,219,227,215,223,253,185"/>
-<area shape="rect" id="Node000006" href="$sista_8cpp.html" title="A demo of the SwappableField class from the Sista library." alt="" coords="307,225,387,251"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="299,185,337,223,333,227,295,189"/>
+<area shape="rect" id="Node000001" title="Pawn class header file." alt="" coords="189,5,360,33"/>
+<area shape="rect" id="Node000002" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="74,81,238,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="239,43,178,83,175,78,243,40"/>
+<area shape="rect" id="Node000004" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="191,157,358,184"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="276,46,277,157,272,155,273,50"/>
+<area shape="rect" id="Node000007" href="$pawn_8cpp.html" title="Implementation of the Pawn class." alt="" coords="312,81,482,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="310,39,378,80,373,81,309,44"/>
+<area shape="rect" id="Node000003" href="$field_8cpp.html" title="Implementation of the field management functionalities of the Sista library." alt="" coords="5,157,168,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,122,101,158,97,154,135,118"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="190,114,256,156,251,157,189,120"/>
+<area shape="rect" id="Node000005" href="$api_8cpp.html" title="Implementation of the C API for Sista." alt="" coords="127,232,281,260"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="254,195,218,234,215,230,249,197"/>
+<area shape="rect" id="Node000006" href="$sista_8cpp.html" title="A demo of the SwappableField class from the Sista library." alt="" coords="306,232,385,260"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="299,193,335,232,330,231,296,198"/>
 </map>

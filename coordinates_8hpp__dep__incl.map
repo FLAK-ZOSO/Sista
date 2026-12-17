@@ -1,33 +1,33 @@
 <map id="include/sista/coordinates.hpp" name="include/sista/coordinates.hpp">
-<area shape="rect" id="Node000001" title="Coordinates struct header file." alt="" coords="602,5,814,31"/>
-<area shape="rect" id="Node000002" href="$border_8hpp.html" title="Border class header file." alt="" coords="213,79,390,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="630,36,367,81,366,76,629,30"/>
-<area shape="rect" id="Node000006" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="599,225,766,251"/>
-<area shape="poly" id="edge18_Node000001_Node000006" title=" " alt="" coords="708,45,687,225,681,225,702,45"/>
-<area shape="rect" id="Node000009" href="$coordinates_8cpp.html" title="Implementation of the Coordinates struct and its hash function." alt="" coords="940,79,1151,104"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="776,31,991,76,990,81,775,36"/>
-<area shape="rect" id="Node000010" href="$cursor_8hpp.html" title="Cursor manipulation header file." alt="" coords="473,79,647,104"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="673,39,585,81,583,76,671,34"/>
-<area shape="rect" id="Node000012" href="$pawn_8hpp.html" title="Pawn class header file." alt="" coords="745,79,916,104"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="741,35,812,76,809,81,738,40"/>
-<area shape="rect" id="Node000003" href="$border_8cpp.html" title="Implementation of the Border class for terminal borders." alt="" coords="5,152,181,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,111,128,154,126,149,254,106"/>
-<area shape="rect" id="Node000004" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="455,152,619,177"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="353,105,500,149,498,154,352,110"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="274,115,258,129,246,145,240,161,246,175,285,183,377,196,599,224,599,229,376,202,284,188,242,179,235,161,241,143,254,126,271,111"/>
-<area shape="rect" id="Node000005" href="$field_8cpp.html" title="Implementation of the field management functionalities of the Sista library." alt="" coords="412,225,575,251"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="525,191,503,227,498,224,521,188"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="574,181,660,223,658,228,572,186"/>
-<area shape="rect" id="Node000007" href="$api_8cpp.html" title="Implementation of the C API for Sista." alt="" coords="535,299,689,324"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="663,263,625,300,622,297,659,259"/>
-<area shape="rect" id="Node000008" href="$sista_8cpp.html" title="A demo of the SwappableField class from the Sista library." alt="" coords="713,299,793,324"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="706,259,744,297,740,300,702,263"/>
-<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="555,118,544,153,538,151,550,117"/>
-<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="589,110,633,150,660,189,679,224,675,226,656,192,629,154,586,114"/>
-<area shape="rect" id="Node000011" href="$cursor_8cpp.html" title="Implementation of the Cursor class for representing and manipulating the terminal cursor." alt="" coords="257,152,431,177"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="513,111,380,154,378,149,511,106"/>
-<area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="771,110,585,154,584,149,770,105"/>
-<area shape="poly" id="edge17_Node000012_Node000006" title=" " alt="" coords="811,116,696,227,693,223,807,112"/>
-<area shape="rect" id="Node000013" href="$pawn_8cpp.html" title="Implementation of the Pawn class." alt="" coords="796,152,967,177"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="849,114,875,150,871,153,845,117"/>
+<area shape="rect" id="Node000001" title="Coordinates struct header file." alt="" coords="598,5,809,33"/>
+<area shape="rect" id="Node000002" href="$border_8hpp.html" title="Border class header file." alt="" coords="212,81,388,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="614,38,373,83,372,78,618,35"/>
+<area shape="rect" id="Node000006" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="595,232,762,260"/>
+<area shape="poly" id="edge18_Node000001_Node000006" title=" " alt="" coords="703,46,682,233,678,230,698,50"/>
+<area shape="rect" id="Node000009" href="$coordinates_8cpp.html" title="Implementation of the Coordinates struct and its hash function." alt="" coords="936,81,1146,109"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="779,34,983,80,978,81,779,40"/>
+<area shape="rect" id="Node000010" href="$cursor_8hpp.html" title="Cursor manipulation header file." alt="" coords="470,81,644,109"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="666,39,584,83,582,78,662,41"/>
+<area shape="rect" id="Node000012" href="$pawn_8hpp.html" title="Pawn class header file." alt="" coords="741,81,912,109"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="739,39,807,81,802,80,738,44"/>
+<area shape="rect" id="Node000003" href="$border_8cpp.html" title="Implementation of the Border class for terminal borders." alt="" coords="5,157,181,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,116,131,158,129,154,250,112"/>
+<area shape="rect" id="Node000004" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="453,157,616,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="356,111,495,155,490,157,356,116"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="271,117,256,136,244,152,240,168,245,182,596,231,593,236,242,186,235,168,239,150,252,132,267,120"/>
+<area shape="rect" id="Node000005" href="$field_8cpp.html" title="Implementation of the field management functionalities of the Sista library." alt="" coords="409,232,572,260"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="521,196,500,234,496,230,516,199"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="574,189,655,232,650,232,573,194"/>
+<area shape="rect" id="Node000007" href="$api_8cpp.html" title="Implementation of the C API for Sista." alt="" coords="530,308,685,336"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="658,270,621,310,619,305,653,272"/>
+<area shape="rect" id="Node000008" href="$sista_8cpp.html" title="A demo of the SwappableField class from the Sista library." alt="" coords="709,308,789,336"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="702,269,739,308,734,307,700,274"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="550,122,540,158,536,154,547,126"/>
+<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="588,116,630,155,657,195,675,233,670,231,652,198,626,158,587,121"/>
+<area shape="rect" id="Node000011" href="$cursor_8cpp.html" title="Implementation of the Cursor class for representing and manipulating the terminal cursor." alt="" coords="256,157,429,184"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="502,115,382,159,380,154,507,113"/>
+<area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="756,114,588,159,586,153,761,112"/>
+<area shape="poly" id="edge17_Node000012_Node000006" title=" " alt="" coords="805,119,693,234,690,230,800,121"/>
+<area shape="rect" id="Node000013" href="$pawn_8cpp.html" title="Implementation of the Pawn class." alt="" coords="792,157,962,184"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="845,119,871,157,866,155,843,124"/>
 </map>

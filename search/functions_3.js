@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['cleancoordinates_0',['cleancoordinates',['../classsista_1_1Field.html#adb098dd88eb47ce00ea3a8636e11cd24',1,'sista::Field::cleanCoordinates(unsigned short, unsigned short) const'],['../classsista_1_1Field.html#a30793342d640e7f73e04c712094a9a75',1,'sista::Field::cleanCoordinates(const Coordinates &amp;) const']]],
+  ['cleancoordinates_0',['cleanCoordinates',['../classsista_1_1Field.html#a30793342d640e7f73e04c712094a9a75',1,'sista::Field::cleanCoordinates(const Coordinates &amp;) const'],['../classsista_1_1Field.html#adb098dd88eb47ce00ea3a8636e11cd24',1,'sista::Field::cleanCoordinates(unsigned short, unsigned short) const']]],
   ['clear_1',['clear',['../classsista_1_1Field.html#abe9fe24ad291a61d69c0ebe3758940a8',1,'sista::Field']]],
   ['clear_5fscreen_2',['clear_screen',['../namespacesista.html#ae104860b862007055387a5af478d7433',1,'sista']]],
   ['clearscreen_3',['clearScreen',['../namespacesista.html#ab565ece8b1fc80fb01f6ab41951b42ce',1,'sista']]],
-  ['coordinates_4',['coordinates',['../structsista_1_1Coordinates.html#a30517eb1312b80363d5ba3418b374db1',1,'sista::Coordinates::Coordinates(unsigned short, unsigned short)'],['../structsista_1_1Coordinates.html#a0501eb23fa804f9a73a8339873106930',1,'sista::Coordinates::Coordinates()']]],
+  ['coordinates_4',['Coordinates',['../structsista_1_1Coordinates.html#a0501eb23fa804f9a73a8339873106930',1,'sista::Coordinates::Coordinates()'],['../structsista_1_1Coordinates.html#a30517eb1312b80363d5ba3418b374db1',1,'sista::Coordinates::Coordinates(unsigned short, unsigned short)']]],
   ['create_5fansi_5fsettings_5',['create_ansi_settings',['../namespacesista.html#af7ea280bcbb2e75d646980de640a3cdb',1,'sista']]],
   ['create_5fborder_6',['create_border',['../namespacesista.html#a4ca373f0906f4bdfdc3613cfdf06953a',1,'sista']]],
   ['create_5fcoordinates_7',['create_coordinates',['../namespacesista.html#a07e48cce76729ca373904acad9be1d4c',1,'sista']]],

@@ -1,10 +1,6 @@
 var searchData=
 [
-  ['2_200_200_20tt_0',['v&lt;tt&gt;2.0.0&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md37',1,'']]],
-  ['2_201_200_20tt_1',['v&lt;tt&gt;2.1.0&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md36',1,'']]],
-  ['2_201_201_20tt_2',['v&lt;tt&gt;2.1.1&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md35',1,'']]],
-  ['2_201_202_20tt_3',['v&lt;tt&gt;2.1.2&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md34',1,'']]],
-  ['2_202_200_20tt_4',['v&lt;tt&gt;2.2.0&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md33',1,'']]],
-  ['2_202_201_20tt_5',['v&lt;tt&gt;2.2.1&lt;/tt&gt;',['../md_ReleaseNotes.html#autotoc_md32',1,'']]],
-  ['2_20tt_6',['2 tt',['../md_ReleaseNotes.html#autotoc_md49',1,'v&lt;tt&gt;0.9.2&lt;/tt&gt;'],['../md_ReleaseNotes.html#autotoc_md44',1,'v&lt;tt&gt;1.1.2&lt;/tt&gt;']]]
+  ['2_0',['2',['../md_ReleaseNotes.html#autotoc_md50',1,'v&lt;span class=&quot;tt&quot;&gt;0.9.2&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md45',1,'v&lt;span class=&quot;tt&quot;&gt;1.1.2&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md35',1,'v&lt;span class=&quot;tt&quot;&gt;2.1.2&lt;/span&gt;']]],
+  ['2_200_1',['2 0',['../md_ReleaseNotes.html#autotoc_md34',1,'v&lt;span class=&quot;tt&quot;&gt;2.2.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md29',1,'v&lt;span class=&quot;tt&quot;&gt;3.2.0&lt;/span&gt;']]],
+  ['2_201_2',['v&lt;span class=&quot;tt&quot;&gt;2.2.1&lt;/span&gt;',['../md_ReleaseNotes.html#autotoc_md33',1,'']]]
 ];

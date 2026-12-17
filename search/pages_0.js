@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['c_20extension_0',['Sista Python C Extension',['../md_python_2README.html',1,'']]]
+  ['0_0',['0',['../md_ReleaseNotes.html#autotoc_md54',1,'v&lt;span class=&quot;tt&quot;&gt;0.1.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md52',1,'v&lt;span class=&quot;tt&quot;&gt;0.8.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md51',1,'v&lt;span class=&quot;tt&quot;&gt;0.9.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md47',1,'v&lt;span class=&quot;tt&quot;&gt;1.0.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md38',1,'v&lt;span class=&quot;tt&quot;&gt;2.0.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md37',1,'v&lt;span class=&quot;tt&quot;&gt;2.1.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md34',1,'v&lt;span class=&quot;tt&quot;&gt;2.2.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md31',1,'v&lt;span class=&quot;tt&quot;&gt;3.0.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md30',1,'v&lt;span class=&quot;tt&quot;&gt;3.1.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md29',1,'v&lt;span class=&quot;tt&quot;&gt;3.2.0&lt;/span&gt;']]],
+  ['0_200_1',['0 0',['../md_ReleaseNotes.html#autotoc_md47',1,'v&lt;span class=&quot;tt&quot;&gt;1.0.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md38',1,'v&lt;span class=&quot;tt&quot;&gt;2.0.0&lt;/span&gt;'],['../md_ReleaseNotes.html#autotoc_md31',1,'v&lt;span class=&quot;tt&quot;&gt;3.0.0&lt;/span&gt;']]],
+  ['0_200_20beta_204_2',['v&lt;span class=&quot;tt&quot;&gt;3.0.0-beta.4&lt;/span&gt;',['../md_ReleaseNotes.html#autotoc_md32',1,'']]],
+  ['0_20beta_204_3',['v&lt;span class=&quot;tt&quot;&gt;3.0.0-beta.4&lt;/span&gt;',['../md_ReleaseNotes.html#autotoc_md32',1,'']]]
 ];

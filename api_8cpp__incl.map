@@ -1,52 +1,52 @@
 <map id="include/sista/api.cpp" name="include/sista/api.cpp">
-<area shape="rect" id="Node000001" title="Implementation of the C API for Sista." alt="" coords="423,5,577,31"/>
-<area shape="rect" id="Node000002" href="$api_8h.html" title="C API for Sista library." alt="" coords="183,79,273,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,33,286,78,284,73,456,28"/>
-<area shape="rect" id="Node000004" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="442,79,558,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="503,31,503,65,497,65,497,31"/>
-<area shape="rect" id="Node000021" title=" " alt="" coords="582,79,669,104"/>
-<area shape="poly" id="edge29_Node000001_Node000021" title=" " alt="" coords="521,28,594,69,592,74,519,33"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,80,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,107,86,149,85,145,197,102"/>
-<area shape="rect" id="Node000005" href="$version_8hpp.html" title="Sista version information." alt="" coords="576,152,675,177"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="521,102,594,143,592,147,519,106"/>
-<area shape="rect" id="Node000006" href="$ansi_8hpp.html" title="ANSI escape code utilities and types for terminal formatting." alt="" coords="659,299,736,324"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="559,99,636,118,678,132,718,150,775,177,796,195,814,224,818,237,817,249,803,270,778,286,750,298,748,293,776,281,799,266,812,247,813,238,810,226,792,199,772,182,716,154,676,137,635,123,557,105"/>
-<area shape="rect" id="Node000010" href="$border_8hpp.html" title="Border class header file." alt="" coords="595,225,685,251"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="510,103,533,137,566,175,613,215,610,219,562,179,529,140,505,106"/>
-<area shape="rect" id="Node000011" href="$coordinates_8hpp.html" title="Coordinates struct header file." alt="" coords="294,299,421,324"/>
-<area shape="poly" id="edge14_Node000004_Node000011" title=" " alt="" coords="442,97,370,107,287,128,246,145,207,166,173,194,145,227,138,244,140,259,152,271,170,281,222,296,280,304,280,309,221,301,168,286,148,275,136,261,132,244,140,224,169,190,204,162,244,140,285,123,369,101,442,92"/>
-<area shape="rect" id="Node000014" href="$cursor_8hpp.html" title="Cursor manipulation header file." alt="" coords="710,225,799,251"/>
-<area shape="poly" id="edge15_Node000004_Node000014" title=" " alt="" coords="559,99,623,118,657,132,688,150,720,180,743,212,739,215,716,183,685,154,655,137,622,123,557,105"/>
-<area shape="rect" id="Node000015" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="422,152,501,177"/>
-<area shape="poly" id="edge18_Node000004_Node000015" title=" " alt="" coords="496,106,476,141,472,139,491,103"/>
-<area shape="rect" id="Node000020" href="$pawn_8hpp.html" title="Pawn class header file." alt="" coords="155,225,240,251"/>
-<area shape="poly" id="edge28_Node000004_Node000020" title=" " alt="" coords="477,107,235,222,232,217,475,102"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="575,372,643,397"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="685,326,636,365,633,361,682,322"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="668,372,727,397"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="700,324,700,358,695,358,695,324"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="751,372,809,397"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="712,322,758,361,754,365,709,326"/>
-<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="652,249,681,286,677,290,647,253"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="595,253,417,298,415,293,594,248"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="279,372,339,397"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="352,326,327,362,322,359,347,323"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="363,372,450,397"/>
-<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="368,323,393,359,389,362,363,326"/>
-<area shape="poly" id="edge16_Node000014_Node000006" title=" " alt="" coords="747,253,717,290,713,286,743,249"/>
-<area shape="poly" id="edge17_Node000014_Node000011" title=" " alt="" coords="710,251,698,253,434,300,434,294,697,248,709,246"/>
-<area shape="poly" id="edge26_Node000015_Node000010" title=" " alt="" coords="491,175,599,218,597,223,489,180"/>
-<area shape="poly" id="edge27_Node000015_Node000014" title=" " alt="" coords="502,173,697,220,696,225,500,178"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="507,225,570,251"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="476,175,518,214,514,218,472,179"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="264,225,341,251"/>
-<area shape="poly" id="edge20_Node000015_Node000017" title=" " alt="" coords="437,180,342,222,340,217,435,175"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="365,225,416,251"/>
-<area shape="poly" id="edge21_Node000015_Node000018" title=" " alt="" coords="452,180,414,218,410,214,448,176"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="440,225,483,251"/>
-<area shape="poly" id="edge22_Node000015_Node000019" title=" " alt="" coords="464,178,464,212,459,212,459,178"/>
-<area shape="poly" id="edge23_Node000015_Node000020" title=" " alt="" coords="422,179,253,224,252,219,421,174"/>
-<area shape="poly" id="edge24_Node000020_Node000006" title=" " alt="" coords="241,246,252,248,471,280,645,302,645,307,470,286,252,253,240,251"/>
-<area shape="poly" id="edge25_Node000020_Node000011" title=" " alt="" coords="224,248,320,291,318,295,222,253"/>
+<area shape="rect" id="Node000001" title="Implementation of the C API for Sista." alt="" coords="418,5,572,33"/>
+<area shape="rect" id="Node000002" href="$api_8h.html" title="C API for Sista library." alt="" coords="180,81,269,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="445,35,285,80,283,75,449,32"/>
+<area shape="rect" id="Node000004" href="$sista_8hpp.html" title="Main include file for the Sista library." alt="" coords="438,81,553,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="497,31,498,66,493,64,494,36"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="577,81,662,109"/>
+<area shape="poly" id="edge29_Node000001_Node000021" title=" " alt="" coords="518,31,587,73,582,73,517,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,157,79,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,111,90,153,87,148,193,107"/>
+<area shape="rect" id="Node000005" href="$version_8hpp.html" title="Sista version information." alt="" coords="572,157,669,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="518,107,588,149,583,149,517,112"/>
+<area shape="rect" id="Node000006" href="$ansi_8hpp.html" title="ANSI escape code utilities and types for terminal formatting." alt="" coords="652,308,728,336"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="553,107,645,130,715,154,769,184,789,202,806,231,809,244,808,256,794,277,771,294,744,307,742,302,769,289,791,273,803,255,804,245,801,233,785,206,766,188,713,159,643,135,553,112"/>
+<area shape="rect" id="Node000010" href="$border_8hpp.html" title="Border class header file." alt="" coords="589,232,679,260"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="504,106,530,142,563,182,607,223,602,223,559,186,525,146,503,111"/>
+<area shape="rect" id="Node000011" href="$coordinates_8hpp.html" title="Coordinates struct header file." alt="" coords="290,308,415,336"/>
+<area shape="poly" id="edge14_Node000004_Node000011" title=" " alt="" coords="435,100,366,112,284,134,243,151,205,173,172,200,144,234,137,251,140,266,151,278,169,289,218,304,277,315,272,316,217,309,166,293,147,282,135,268,132,251,140,231,168,197,202,169,241,146,282,129,365,106,440,98"/>
+<area shape="rect" id="Node000014" href="$cursor_8hpp.html" title="Cursor manipulation header file." alt="" coords="703,232,792,260"/>
+<area shape="poly" id="edge15_Node000004_Node000014" title=" " alt="" coords="548,107,625,129,660,142,684,155,714,185,737,220,732,218,710,188,680,159,657,147,624,134,548,112"/>
+<area shape="rect" id="Node000015" href="$field_8hpp.html" title="This file contains the Field class and related structures." alt="" coords="419,157,497,184"/>
+<area shape="poly" id="edge18_Node000004_Node000015" title=" " alt="" coords="491,107,473,145,469,141,487,111"/>
+<area shape="rect" id="Node000020" href="$pawn_8hpp.html" title="Pawn class header file." alt="" coords="154,232,239,260"/>
+<area shape="poly" id="edge28_Node000004_Node000020" title=" " alt="" coords="468,111,238,227,235,223,471,107"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="570,384,637,411"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="677,335,631,376,629,371,672,337"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="661,384,719,411"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="692,334,692,370,688,366,688,338"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="744,384,802,411"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="706,334,749,374,744,373,704,339"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="645,258,674,297,668,295,643,263"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="586,260,419,306,417,301,591,259"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="275,384,334,411"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="346,335,323,373,320,369,342,338"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="359,384,445,411"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="363,334,387,372,382,370,360,339"/>
+<area shape="poly" id="edge16_Node000014_Node000006" title=" " alt="" coords="739,259,711,298,708,294,735,262"/>
+<area shape="poly" id="edge17_Node000014_Node000011" title=" " alt="" coords="700,258,692,263,431,310,430,305,691,257,705,257"/>
+<area shape="poly" id="edge26_Node000015_Node000010" title=" " alt="" coords="490,182,591,226,586,226,489,188"/>
+<area shape="poly" id="edge27_Node000015_Node000014" title=" " alt="" coords="497,179,691,229,686,231,497,184"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="503,232,565,260"/>
+<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="472,182,512,222,507,221,471,187"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="262,232,339,260"/>
+<area shape="poly" id="edge20_Node000015_Node000017" title=" " alt="" coords="428,186,343,228,341,223,432,184"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="364,232,414,260"/>
+<area shape="poly" id="edge21_Node000015_Node000018" title=" " alt="" coords="448,183,413,223,410,219,443,186"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="437,232,479,260"/>
+<area shape="poly" id="edge22_Node000015_Node000019" title=" " alt="" coords="460,183,460,218,456,215,456,187"/>
+<area shape="poly" id="edge23_Node000015_Node000020" title=" " alt="" coords="417,184,255,231,253,226,421,181"/>
+<area shape="poly" id="edge24_Node000020_Node000006" title=" " alt="" coords="239,255,250,257,464,291,639,314,634,315,464,296,250,263,240,260"/>
+<area shape="poly" id="edge25_Node000020_Node000011" title=" " alt="" coords="225,258,314,300,309,302,224,263"/>
 </map>

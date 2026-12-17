@@ -1,7 +1,7 @@
 <map id="sista::Pawn" name="sista::Pawn">
-<area shape="rect" id="Node000001" title="Class representing a Pawn owned by a Field or SwappableField." alt="" coords="81,373,218,639"/>
-<area shape="rect" id="Node000002" href="$structsista_1_1Coordinates.html" title="Represents 2D coordinates with x and y values." alt="" coords="5,5,136,311"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,310,111,349,112,357,107,358,105,350,97,312"/>
-<area shape="rect" id="Node000003" href="$structsista_1_1ANSISettings.html" title="Represents a set of ANSI settings including colors and attributes." alt="" coords="160,5,299,311"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,311,203,350,201,358,195,357,197,349,206,310"/>
+<area shape="rect" id="Node000001" title="Class representing a Pawn owned by a Field or SwappableField." alt="" coords="78,419,214,714"/>
+<area shape="rect" id="Node000002" href="$structsista_1_1Coordinates.html" title="Represents 2D coordinates with x and y values." alt="" coords="5,5,133,346"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,343,103,394,105,402,100,402,98,395,91,348"/>
+<area shape="rect" id="Node000003" href="$structsista_1_1ANSISettings.html" title="Represents a set of ANSI settings including colors and attributes." alt="" coords="157,5,294,346"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,343,198,395,197,403,192,401,193,394,204,348"/>
 </map>

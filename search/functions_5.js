@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['fgcolorstr_0',['fgcolorstr',['../namespacesista.html#ad9056dcc89d8852520b790608821a109',1,'sista::fgColorStr(ForegroundColor)'],['../namespacesista.html#ae6c1e15767787eafbe9eeeea2dce4655',1,'sista::fgColorStr(const RGBColor &amp;)'],['../namespacesista.html#a967e5156819f2f3b0144a99fdabefa11',1,'sista::fgColorStr(unsigned char, unsigned char, unsigned char)']]],
+  ['fgcolorstr_0',['fgColorStr',['../namespacesista.html#ad9056dcc89d8852520b790608821a109',1,'sista::fgColorStr(ForegroundColor)'],['../namespacesista.html#ae6c1e15767787eafbe9eeeea2dce4655',1,'sista::fgColorStr(const RGBColor &amp;)'],['../namespacesista.html#a967e5156819f2f3b0144a99fdabefa11',1,'sista::fgColorStr(unsigned char, unsigned char, unsigned char)']]],
   ['field_1',['Field',['../classsista_1_1Field.html#a2665f87dea436220db3beb224248b904',1,'sista::Field']]],
   ['field_5fcreate_5fpawn_2',['Field_create_pawn',['../sistamodule_8c.html#a63992e40d22faeac3ca5edb5f8707765',1,'sistamodule.c']]],
   ['field_5fdealloc_3',['Field_dealloc',['../sistamodule_8c.html#a0422c662e860a4ce4ac174cd325476e8',1,'sistamodule.c']]],

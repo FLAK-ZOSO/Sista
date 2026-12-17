@@ -1,5 +1,5 @@
 <map id="sista::Border" name="sista::Border">
-<area shape="rect" id="Node000001" title="Represents a brick of the border with a symbol and ANSI settings." alt="" coords="27,373,123,479"/>
-<area shape="rect" id="Node000002" href="$structsista_1_1ANSISettings.html" title="Represents a set of ANSI settings including colors and attributes." alt="" coords="5,5,144,311"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,311,77,357,72,357,72,311"/>
+<area shape="rect" id="Node000001" title="Represents a brick of the border with a symbol and ANSI settings." alt="" coords="28,419,120,536"/>
+<area shape="rect" id="Node000002" href="$structsista_1_1ANSISettings.html" title="Represents a set of ANSI settings including colors and attributes." alt="" coords="5,5,142,346"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,343,76,402,71,401,73,348"/>
 </map>

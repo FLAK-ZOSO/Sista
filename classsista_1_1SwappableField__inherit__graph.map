@@ -1,5 +1,5 @@
 <map id="sista::SwappableField" name="sista::SwappableField">
-<area shape="rect" id="Node000001" title="Class representing a terminal SwappableField for pawns and borders." alt="" coords="5,419,160,684"/>
-<area shape="rect" id="Node000002" href="$classsista_1_1Field.html" title="Class representing a terminal Field for pawns and borders." alt="" coords="7,5,159,371"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,384,85,419,80,419,80,384"/>
+<area shape="rect" id="Node000001" title="Class representing a terminal SwappableField for pawns and borders." alt="" coords="5,461,157,756"/>
+<area shape="rect" id="Node000002" href="$classsista_1_1Field.html" title="Class representing a terminal Field for pawns and borders." alt="" coords="6,5,156,413"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,425,84,461,79,461,81,430"/>
 </map>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['module_5fname_0',['MODULE_NAME',['../namespacesista.html#a3ee099961e5c9dc34069e0c93e8f40e6',1,'sista']]]
+  ['owner_0',['owner',['../structPawnObject.html#ad55aa45dd09878ff1e6a743f9e9a1893',1,'PawnObject']]]
 ];

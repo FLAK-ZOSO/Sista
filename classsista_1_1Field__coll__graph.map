@@ -1,5 +1,5 @@
 <map id="sista::Field" name="sista::Field">
-<area shape="rect" id="Node000001" title="Class representing a terminal Field for pawns and borders." alt="" coords="8,393,160,739"/>
-<area shape="rect" id="Node000002" href="$structsista_1_1Cursor.html" title="Class representing a terminal cursor for movement operations." alt="" coords="5,5,163,331"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,331,87,377,81,377,81,331"/>
+<area shape="rect" id="Node000001" title="Class representing a terminal Field for pawns and borders." alt="" coords="8,441,158,826"/>
+<area shape="rect" id="Node000002" href="$structsista_1_1Cursor.html" title="Class representing a terminal cursor for movement operations." alt="" coords="5,5,161,368"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,365,86,424,81,424,83,370"/>
 </map>
