@@ -1,30 +1,47 @@
 #!/bin/sh
-# Build tagged shared libraries with debug information in an isolated directory.
+# Build every library version listed in the ABI Tracker profile.
 set -eu
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 work=${1:-/tmp/sista-abi-analysis-og}
 mkdir -p "$work"
 work=$(CDPATH= cd -- "$work" && pwd)
-for version in 3.0.2 3.0.3 3.1.0; do
+profile="$repo/scripts/abi-tracker.json"
+
+# Derive build inputs from the ABI Tracker profile.
+manifest="$work/versions.tsv"
+python3 "$repo/scripts/abi_tracker_manifest.py" "$profile" "$manifest"
+
+while IFS="$(printf '\t')" read -r version install ref; do
+    case "$install" in
+        /*) install_dir=$install ;;
+        *) install_dir="$work/$install" ;;
+    esac
     src="$work/src/$version"
-    install="$work/installed/$version"
-    mkdir -p "$src" "$install/lib" "$install/include"
-    git -C "$repo" archive "v$version" | tar -x -C "$src"
-    cd "$src"
-    files='ansi border coordinates cursor field pawn'
-    objects=''
-    for file in $files; do
-        g++ -std=c++17 -g -Og -fPIC -Iinclude -c "include/sista/$file.cpp" -o "$file.o"
-        objects="$objects $file.o"
-    done
-    g++ -shared -Wl,-soname,libSista.so.3 -o "$install/lib/libSista.so.$version" $objects
-    g++ -std=c++17 -g -Og -fPIC -Iinclude -c include/sista/api.cpp -o api.o
-    g++ -shared -Wl,-soname,libSista_api.so.3 -o "$install/lib/libSista_api.so.$version" api.o "$install/lib/libSista.so.$version"
-    cp -R include/sista "$install/include/"
-done
+    mkdir -p "$src" "$install_dir/lib" "$install_dir/include"
+    if ! git -C "$repo" rev-parse --verify "${ref}^{commit}" >/dev/null 2>&1; then
+        echo "Source ref '$ref' for ABI Tracker version '$version' does not exist" >&2
+        exit 1
+    fi
+    git -C "$repo" archive "$ref" | tar -x -C "$src"
+    (
+        cd "$src"
+        files='ansi border coordinates cursor field pawn'
+        objects=''
+        for file in $files; do
+            g++ -std=c++17 -g -Og -fPIC -Iinclude -c "include/sista/$file.cpp" -o "$file.o"
+            objects="$objects $file.o"
+        done
+        g++ -shared -Wl,-soname,libSista.so.3 -o "$install_dir/lib/libSista.so.$version" $objects
+        g++ -std=c++17 -g -Og -fPIC -Iinclude -c include/sista/api.cpp -o api.o
+        g++ -shared -Wl,-soname,libSista_api.so.3 -o "$install_dir/lib/libSista_api.so.$version" api.o "$install_dir/lib/libSista.so.$version"
+        mkdir -p "$install_dir/include/sista"
+        cp -R include/sista/. "$install_dir/include/sista/"
+    )
+done < "$manifest"
+
 cd "$work"
 # ABI Dumper 1.4 still requests the OldC++ parser, removed in newer
-# Universal Ctags. Use a local copy with the supported parser only.
+# Universal Ctags. Use a local copy with the supported C++ parser only.
 if ! ctags --list-languages | grep -Fxq 'OldC++'; then
     dumper=$(command -v abi-dumper)
     mkdir -p "$work/tools"
@@ -37,5 +54,5 @@ if ! ctags --list-languages | grep -Fxq 'OldC++'; then
     PATH="$work/tools:$PATH"
     export PATH
 fi
-abi-tracker -rebuild -regen-dump "$repo/scripts/abi-tracker.json"
+abi-tracker -rebuild -regen-dump "$profile"
 printf '\nReport: %s/timeline/Sista/index.html\n' "$work"

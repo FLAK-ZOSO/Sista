@@ -7,8 +7,13 @@ Universal Ctags, and optionally `gnuplot`.
 scripts/run-abi-tracker.sh
 ```
 
-The script builds the tagged releases with `-g -Og` and runs ABI Tracker in
-`/tmp/sista-abi-analysis-og`. Pass a different work directory as the first argument if desired.
+The script builds every entry in `scripts/abi-tracker.json` with `-g -Og`, then
+runs ABI Tracker in `/tmp/sista-abi-analysis-og`. A version number such as
+`3.2.0` is built from tag `v3.2.0`; the special number `HEAD` is built from the
+currently checked-out commit. `Installed` paths in the profile are relative to
+the work directory unless absolute. Set `Changelog` to `Off` unless a `Source`
+path is configured for that version. Pass a different work directory as the
+first argument if desired.
 
 The HTML timeline is [`timeline/Sista/index.html`](file:///tmp/sista-abi-analysis-og/timeline/Sista/index.html) under that directory.
 
