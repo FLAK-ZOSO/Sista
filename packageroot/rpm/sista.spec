@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 Name:           sista
-Version:        %{?sista_version}%{!?sista_version:3.1.0}
+Version:        %{?sista_version}%{!?sista_version:3.2.0}
 Release:        %{?sista_release}%{!?sista_release:1}%{?dist}
 # Shared libraries are stripped by install-strip below. Disable automatic
 # debug subpackages rather than failing on an empty debugsource file.
@@ -50,6 +50,9 @@ rmdir --ignore-fail-on-non-empty %{buildroot}%{_sysconfdir} 2>/dev/null || :
 %{_mandir}/man7/sista.7*
 
 %changelog
+* Thu Dec 17 2026 FLAK-ZOSO <mattia.marchese.2006@gmail.com> - 3.2.0-1
+- Add hyperlink support to the C API and Python bindings.
+
 * Fri Oct 09 2026 FLAK-ZOSO <mattia.marchese.2006@gmail.com> - 3.1.0-1
 - Build libraries by default and add conventional Make targets.
 - Include section 3 and section 7 man pages in the RPM.
