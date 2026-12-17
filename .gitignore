@@ -62,6 +62,9 @@ packageroot/debian/files
 rpmbuild/
 *.rpm
 
+# perf
+perf.data
+
 # Other files
 .vscode/
 .vscode/*
