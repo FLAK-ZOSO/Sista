@@ -21,8 +21,8 @@
 #include <iostream>
 
 namespace sista {
-    const unsigned short int Cursor::offset_y = 3; // Offset for the y coordinate (empyrical)
-    const unsigned short int Cursor::offset_x = 2; // Offset for the x coordinate (empyrical)
+    const unsigned short Cursor::offset_y = 3; // Offset for the y coordinate (empyrical)
+    const unsigned short Cursor::offset_x = 2; // Offset for the x coordinate (empyrical)
 
     void clearScreen(bool spaces) {
         if (spaces) {
@@ -39,11 +39,13 @@ namespace sista {
         std::cout << SHOW_CURSOR;
     }
 
-    void Cursor::goTo(unsigned short int y_, unsigned short int x_) const {
+    void Cursor::goTo(unsigned short y_, unsigned short x_) const {
         std::cout << CSI << y_ << ";" << x_ << CHA;
     }
     void Cursor::goTo(sista::Coordinates coordinates_) const {
-        this->goTo(coordinates_.y + offset_y, coordinates_.x + offset_x);
+        // Preserve the full coordinate range when adding terminal offsets.
+        std::cout << CSI << (static_cast<std::uint32_t>(coordinates_.y) + offset_y)
+                  << ";" << (static_cast<std::uint32_t>(coordinates_.x) + offset_x) << CHA;
     }
 
     void Cursor::eraseScreen(EraseScreen eraseScreen_) const {
@@ -56,7 +58,7 @@ namespace sista {
         }
     }
 
-    void Cursor::move(MoveCursor moveCursor_, unsigned short int n=1) const {
+    void Cursor::move(MoveCursor moveCursor_, unsigned short n=1) const {
         std::cout << CSI << n << static_cast<char>(moveCursor_);
     }
     void Cursor::move(MoveCursorDEC moveCursorDEC_) const {

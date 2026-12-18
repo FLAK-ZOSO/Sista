@@ -49,10 +49,10 @@ This header also contains the following functions:
     void resetAnsi();
     void setForegroundColor(const RGBColor&);
     void setBackgroundColor(const RGBColor&);
-    void setForegroundColor(unsigned short int, unsigned short int, unsigned short int);
-    void setBackgroundColor(unsigned short int, unsigned short int, unsigned short int);
-    void setForegroundColor(unsigned short int);
-    void setBackgroundColor(unsigned short int);
+    void setForegroundColor(unsigned char, unsigned char, unsigned char);
+    void setBackgroundColor(unsigned char, unsigned char, unsigned char);
+    void setForegroundColor(unsigned char);
+    void setBackgroundColor(unsigned char);
     void setScreenMode(ScreenMode);
     void unsetScreenMode(ScreenMode);
 
@@ -61,12 +61,12 @@ This header also contains the following struct used to represent a color in RGB 
 .. code-block:: cpp
 
     struct RGBColor {
-        unsigned short int red;
-        unsigned short int green;
-        unsigned short int blue;
+        unsigned char red;
+        unsigned char green;
+        unsigned char blue;
 
         RGBColor();
-        RGBColor(unsigned short int, unsigned short int, unsigned short int);
+        RGBColor(unsigned char, unsigned char, unsigned char);
     };
 
 This header also contains the following enums based on the `ANSI escape codes <https://en.wikipedia.org/wiki/ANSI_escape_code>`_
@@ -85,7 +85,7 @@ This header also contains the following struct used to represent the style of a 
     struct ANSISettings {
         std::variant<ForegroundColor, RGBColor> foregroundColor;
         std::variant<BackgroundColor, RGBColor> backgroundColor;
-        Attribute attribute;
+        std::variant<Attribute, std::bitset<10>> attribute;
     };
 
 ``border.hpp``
@@ -137,7 +137,7 @@ This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/coordin
 ``cursor.hpp``
 ================
 
-This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/coordinates.hpp>`_ contains the following constants:
+This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/cursor.hpp>`_ contains the following constants:
 
 +--------------+--------------+-----------------------------+
 | Constant     | Value        | Description                 |
@@ -151,7 +151,7 @@ This header also contains the following function.
 
 .. code-block:: cpp
 
-    void clearScreen();
+    void clearScreen(bool spaces = true);
 
 This header also contains the following enums based on the `ANSI escape codes <https://en.wikipedia.org/wiki/ANSI_escape_code>`_
 
@@ -168,23 +168,23 @@ This header also contains the following struct used to represent the cursor of t
 .. code-block:: cpp
 
     struct Cursor {
-        const static unsigned short int offset_y;
-        const static unsigned short int offset_x;
+        const static unsigned short offset_y;
+        const static unsigned short offset_x;
 
         Cursor();
         ~Cursor();
 
-        void goTo(unsigned short int, unsigned short int) const;
+        void goTo(unsigned short, unsigned short) const;
         void goTo(Coordinates) const;
 
         void eraseScreen(EraseScreen) const;
-        void eraseLine(EraseLine) const;
-        void move(MoveCursor, unsigned short int) const;
+        void eraseLine(EraseLine, bool move_cursor = true) const;
+        void move(MoveCursor, unsigned short) const;
         void move(MoveCursorDEC) const;
         void move(MoveCursorSCO) const;
     };
 
-The coordinates are 0-based like in the ``Coordinates`` struct, they will be adapted to the ``{3, 2}``-based coordinates of the terminal when printed.
+The ``goTo(Coordinates)`` overload adds the ``{3, 2}`` display offsets to zero-based field coordinates. The two-integer overload uses terminal coordinates directly. The offset calculation supports the full 16-bit field coordinate range.
 
 ``field.hpp``
 ================
@@ -198,90 +198,9 @@ This `header <https://github.com/FLAK-ZOSO/Sista/blob/main/include/sista/field.h
         MATRIX = 1 // Classic C style matrix effect when a coordinate overflows
     };
 
-This header also contains the following "abstract" class used to represent a field.
+The ``Field`` constructor takes a width and height as ``int`` values. Each dimension must be between 1 and 65536 inclusive. Positions are represented by ``Coordinates`` or, for the overloads that accept separate coordinates, ``unsigned short`` values. Relative movement with an ``Effect`` accepts ``short int`` offsets. The ``movingByCoordinates`` methods also accept ``short int`` offsets.
 
-.. code-block:: cpp
-
-    class Field {
-    protected:
-        std::vector<std::vector<std::shared_ptr<Pawn>>> pawns; // Matrix of pawns
-        Cursor cursor; // Cursor
-        int width; // Width of the matrix
-        int height; // Height of the matrix
-    
-    public:
-        Field(int, int);
-        ~Field();
-    
-        void clear();
-        void reset();
-        void print() const;
-        void print(char) const;
-        void print(Border&) const;
-    
-        virtual void addPawn(std::shared_ptr<Pawn>);
-        virtual void removePawn(Pawn*);
-        void addPrintPawn(std::shared_ptr<Pawn>);
-        void rePrintPawn(Pawn*);
-        Pawn* getPawn(Coordinates&);
-
-        void movePawn(Pawn*, Coordinates&);
-        void movePawnBy(Pawn*, Coordinates&);
-        void movePawnBy(Pawn*, Coordinates&, bool);
-        void movePawnFromTo(Coordinates&, Coordinates&);
-
-        Coordinates movingByCoordinates(Pawn*, short int, short int);
-        Coordinates movingByCoordinates(Pawn*, short int, short int, Effect);
-
-        bool isOccupied(Coordinates&) const;
-        bool isOutOfBounds(Coordinates&) const;
-        bool isFree(Coordinates&) const;
-        void validateCoordinates(Coordinates&) const;
-    };
-
-ℹ️ - All the methods with a ``Coordinates&`` argument can use a ``Coord`` typedef or two ``unsigned short`` instead.
-
-When using a ``SwappableField``, the movement of a ``Pawn`` can be queued using a ``Path`` object.
-
-.. code-block:: cpp
-
-    struct Path { // Path struct - begin and end Coordinates of a path
-        static int current_priority; // current_priority - priority of the current Path [counter]
-        int priority; // priority - priority of the Path (used in operator<)
-        Coordinates begin;
-        Coordinates end;
-        Pawn* pawn; // pawn - the pawn that is moving along the path
-
-        Path(Coordinates, Coordinates, Pawn*);
-
-        bool operator|(const Path& other) const;
-        bool operator<(const Path& other) const;
-    };
-
-Then the ``SwappableField`` class can be used to represent a field with some useful function to handle cell-conflicts.
-
-.. code-block:: cpp
-    
-    class SwappableField: public Field {
-    private:
-        std::vector<std::vector<short int>> pawnsCount;
-        std::vector<Path> pawnsToSwap;
-        Coordinates firstInvalidCell(std::vector<std::vector<short int>>&);
-    
-    public:
-        SwappableField(int, int);
-        ~SwappableField();
-    
-        void addPawn(std::shared_ptr<Pawn>);
-        void removePawn(Pawn*);
-        void clearPawnsToSwap();
-
-        void addPawnToSwap(Pawn*, Coordinates&);
-        void addPawnToSwap(Path&);
-        void applySwaps();
-        void swapTwoPawns(Coordinates&, Coordinates&);
-        void swapTwoPawns(Pawn*, Pawn*);
-    };
+``Path`` stores its priority as ``int`` and its static priority counter as ``long long int``. ``SwappableField`` derives from ``Field`` and supports queuing paths and resolving conflicts before applying swaps. See the public headers for the complete declarations.
 
 ``pawn.hpp``
 ================

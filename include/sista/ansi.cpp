@@ -26,6 +26,8 @@
 #include "ansi.hpp"
 #include <iostream>
 #include <sstream>
+#include <cstddef>
+#include <cstdint>
 
 
 namespace sista {
@@ -62,14 +64,14 @@ namespace sista {
         setBackgroundColor(rgbcolor.red, rgbcolor.green, rgbcolor.blue);
     }
     void setForegroundColor(unsigned char red, unsigned char green, unsigned char blue) {
-        std::cout << CSI << "38;2;" << static_cast<short int>(red) << ";";
-        std::cout << static_cast<short int>(green) << ";";
-        std::cout << static_cast<short int>(blue) << "m";
+        std::cout << CSI << "38;2;" << static_cast<std::int16_t>(red) << ";";
+        std::cout << static_cast<std::int16_t>(green) << ";";
+        std::cout << static_cast<std::int16_t>(blue) << "m";
     }
     void setBackgroundColor(unsigned char red, unsigned char green, unsigned char blue) {
-        std::cout << CSI << "48;2;" << static_cast<short int>(red) << ";";
-        std::cout << static_cast<short int>(green) << ";";
-        std::cout << static_cast<short int>(blue) << "m";
+        std::cout << CSI << "48;2;" << static_cast<std::int16_t>(red) << ";";
+        std::cout << static_cast<std::int16_t>(green) << ";";
+        std::cout << static_cast<std::int16_t>(blue) << "m";
     }
     void setForegroundColor(unsigned char color) {
         std::cout << CSI << "38;5;" << color << "m";
@@ -89,30 +91,30 @@ namespace sista {
     }
     std::string fgColorStr(const RGBColor& color) {
         std::ostringstream oss;
-        oss << CSI << "38;2;" << static_cast<short int>(color.red) << ";"
-            << static_cast<short int>(color.green) << ";"
-            << static_cast<short int>(color.blue) << "m";
+        oss << CSI << "38;2;" << static_cast<std::int16_t>(color.red) << ";"
+            << static_cast<std::int16_t>(color.green) << ";"
+            << static_cast<std::int16_t>(color.blue) << "m";
         return oss.str();
     }
     std::string bgColorStr(const RGBColor& color) {
         std::ostringstream oss;
-        oss << CSI << "48;2;" << static_cast<short int>(color.red) << ";"
-            << static_cast<short int>(color.green) << ";"
-            << static_cast<short int>(color.blue) << "m";
+        oss << CSI << "48;2;" << static_cast<std::int16_t>(color.red) << ";"
+            << static_cast<std::int16_t>(color.green) << ";"
+            << static_cast<std::int16_t>(color.blue) << "m";
         return oss.str();
     }
     std::string fgColorStr(unsigned char red, unsigned char green, unsigned char blue) {
         std::ostringstream oss;
-        oss << CSI << "38;2;" << static_cast<short int>(red) << ";"
-            << static_cast<short int>(green) << ";"
-            << static_cast<short int>(blue) << "m";
+        oss << CSI << "38;2;" << static_cast<std::int16_t>(red) << ";"
+            << static_cast<std::int16_t>(green) << ";"
+            << static_cast<std::int16_t>(blue) << "m";
         return oss.str();
     }
     std::string bgColorStr(unsigned char red, unsigned char green, unsigned char blue) {
         std::ostringstream oss;
-        oss << CSI << "48;2;" << static_cast<short int>(red) << ";"
-            << static_cast<short int>(green) << ";"
-            << static_cast<short int>(blue) << "m";
+        oss << CSI << "48;2;" << static_cast<std::int16_t>(red) << ";"
+            << static_cast<std::int16_t>(green) << ";"
+            << static_cast<std::int16_t>(blue) << "m";
         return oss.str();
     }
 
@@ -164,7 +166,7 @@ namespace sista {
             setAttribute(std::get<Attribute>(attribute));
         } else {
             const auto& attrs = std::get<std::bitset<10>>(attribute);
-            for (size_t i = 0; i < attrs.size(); ++i) {
+            for (std::size_t i = 0; i < attrs.size(); ++i) {
                 if (attrs.test(i)) {
                     setAttribute(static_cast<Attribute>(i));
                 }
@@ -186,7 +188,7 @@ namespace sista {
             resetAttribute(std::get<Attribute>(attribute));
         } else {
             const auto& attrs = std::get<std::bitset<10>>(attribute);
-            for (size_t i = 0; i < attrs.size(); ++i) {
+            for (std::size_t i = 0; i < attrs.size(); ++i) {
                 if (attrs.test(i)) {
                     resetAttribute(static_cast<Attribute>(i));
                 }

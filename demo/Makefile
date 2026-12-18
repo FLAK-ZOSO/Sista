@@ -30,6 +30,12 @@ attributes.o: attributes.cpp
 attributes: attributes.o $(OBJECTS)
 	g++ -Wall -g -o attributes attributes.o $(OBJECTS)
 
+cursor-boundary-test: cursor-boundary-test.cpp cursor.o coordinates.o
+	g++ -std=c++17 -Wall -g -o $@ $^
+
+movement-offset-test: movement-offset-test.cpp $(OBJECTS)
+	g++ -std=c++17 -Wall -g -o $@ $^
+
 pawnsCountTest.o: pawnsCountTest.cpp
 	g++ -std=c++17 -Wall -Wno-narrowing -Wno-sign-compare -g -c pawnsCountTest.cpp
 
@@ -154,7 +160,7 @@ clean_objects: mostlyclean
 clean: mostlyclean
 	rm -f hyperlink-test hyperlink-output-test api-test-hyperlink
 	rm -f colors24-bit colors256 conflictTest resetAttribute screen-mode swapTest verticalTest pawnsCountTest
-	rm -f header-test shared-test shared-test-static
+	rm -f header-test shared-test shared-test-static movement-offset-test cursor-boundary-test
 	rm -f api-test api-test-border api-test-multiple-styles api-test-swap api-test-cursor api-test-errors attributes
 
 distclean: clean

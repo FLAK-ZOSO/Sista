@@ -18,12 +18,13 @@
 
 #include <utility>
 #include <functional>
+#include <cstdint>
 
 namespace sista {
     /** \struct Coordinates
      *  \brief Represents 2D coordinates with x and y values.
      *
-     *  This struct encapsulates 2D coordinates using unsigned short integers for both
+     *  This struct encapsulates 16-bit unsigned coordinates for both
      *  the x (column) and y (row) values. It provides constructors, conversion methods,
      *  and overloaded operators for comparison and arithmetic operations.
      * 

@@ -18,6 +18,8 @@
 #include <sista/api.h>
 #include <sista/sista.hpp>
 #include <stdexcept>
+#include <cstdint>
+#include <limits>
 
 using namespace sista;
 
@@ -36,6 +38,12 @@ extern "C" {
 
     FieldHandler_t sista_createField(size_t width, size_t height) {
         sista_clear_last_error();
+        if (width == 0 || height == 0 ||
+            width > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1 ||
+            height > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1) {
+            sista_set_last_error(SISTA_ERR_OUT_OF_BOUNDS, "field dimensions must be between 1 and 65536");
+            return NULL;
+        }
         try {
             return reinterpret_cast<FieldHandler_t>(
                 new Field(static_cast<int>(width), static_cast<int>(height))
@@ -56,6 +64,12 @@ extern "C" {
     }
     SwappableFieldHandler_t sista_createSwappableField(size_t width, size_t height) {
         sista_clear_last_error();
+        if (width == 0 || height == 0 ||
+            width > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1 ||
+            height > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1) {
+            sista_set_last_error(SISTA_ERR_OUT_OF_BOUNDS, "field dimensions must be between 1 and 65536");
+            return NULL;
+        }
         try {
             return reinterpret_cast<SwappableFieldHandler_t>(
                 new SwappableField(static_cast<int>(width), static_cast<int>(height))

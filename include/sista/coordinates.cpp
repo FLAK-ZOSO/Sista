@@ -18,6 +18,7 @@
  *  \copyright GNU General Public License v3.0
  */
 #include "coordinates.hpp"
+#include <cstdint>
 
 namespace sista {
     Coordinates::Coordinates(): y(0), x(0) {} // Constructor
