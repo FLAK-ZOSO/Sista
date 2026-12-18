@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [4.0.0-alpha.1] - 2026-12-18
+
+### Changed
+
+- Begin v4 with fixed-width coordinate and movement types; the C++ API and ABI are not compatible with v3.
+
+### Fixed
+
+- Prevent overflow in pawn movement and cursor coordinate calculations.
+- Validate field dimensions in the C API and reject out-of-range coordinate and movement inputs in the Python bindings.
+
 ## [3.2.0] - 2026-12-17
 
 ### Added

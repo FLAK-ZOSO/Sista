@@ -8,7 +8,7 @@ from typing import Any
 # Type alias used for opaque Python capsules returned by the C extension.
 Capsule = Any
 
-__version__ = '3.2.0'
+__version__ = '4.0.0-alpha.1'
 
 # constants
 F_BLACK: int
@@ -276,8 +276,8 @@ def create_coordinates(y: int, x: int) -> Capsule:
     creation and movement functions. Caller is responsible for freeing the
     capsule when no longer needed (the extension provides destructors).
 
-    :param y: Row index (unsigned short).
-    :param x: Column index (unsigned short).
+    :param y: Row index (uint16_t).
+    :param x: Column index (uint16_t).
     :return: Capsule wrapping a Coordinates struct.
     """
     ...

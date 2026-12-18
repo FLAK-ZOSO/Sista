@@ -12,12 +12,14 @@
  *
  *  \author FLAK-ZOSO
  *  \date 2025
- *  \version 3.2.0
+ *  \version 4.0.0-alpha.1
  *  \copyright GNU General Public License v3.0
  */
 #include <sista/api.h>
 #include <sista/sista.hpp>
 #include <stdexcept>
+#include <cstdint>
+#include <limits>
 
 using namespace sista;
 
@@ -36,6 +38,12 @@ extern "C" {
 
     FieldHandler_t sista_createField(size_t width, size_t height) {
         sista_clear_last_error();
+        if (width == 0 || height == 0 ||
+            width > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1 ||
+            height > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1) {
+            sista_set_last_error(SISTA_ERR_OUT_OF_BOUNDS, "field dimensions must be between 1 and 65536");
+            return NULL;
+        }
         try {
             return reinterpret_cast<FieldHandler_t>(
                 new Field(static_cast<int>(width), static_cast<int>(height))
@@ -56,6 +64,12 @@ extern "C" {
     }
     SwappableFieldHandler_t sista_createSwappableField(size_t width, size_t height) {
         sista_clear_last_error();
+        if (width == 0 || height == 0 ||
+            width > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1 ||
+            height > static_cast<size_t>(std::numeric_limits<uint16_t>::max()) + 1) {
+            sista_set_last_error(SISTA_ERR_OUT_OF_BOUNDS, "field dimensions must be between 1 and 65536");
+            return NULL;
+        }
         try {
             return reinterpret_cast<SwappableFieldHandler_t>(
                 new SwappableField(static_cast<int>(width), static_cast<int>(height))
@@ -454,7 +468,7 @@ extern "C" {
         delete reinterpret_cast<sista::Cursor*>(cursor);
         return SISTA_OK;
     }
-    int sista_moveCursor(CursorHandler_t cursor, enum sista_MoveCursor direction, unsigned short amount) {
+    int sista_moveCursor(CursorHandler_t cursor, enum sista_MoveCursor direction, uint16_t amount) {
         sista_clear_last_error();
         if (cursor == nullptr) {
             sista_set_last_error(SISTA_ERR_NULL_CURSOR, "cursor is null");
@@ -465,7 +479,7 @@ extern "C" {
         );
         return SISTA_OK;
     }
-    int sista_cursorGoTo(CursorHandler_t cursor, unsigned short y, unsigned short x) {
+    int sista_cursorGoTo(CursorHandler_t cursor, uint16_t y, uint16_t x) {
         sista_clear_last_error();
         if (cursor == nullptr) {
             sista_set_last_error(SISTA_ERR_NULL_CURSOR, "cursor is null");

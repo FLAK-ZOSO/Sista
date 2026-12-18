@@ -16,7 +16,7 @@
  *
  * \author FLAK-ZOSO
  * \date 2022-2026
- * \version 3.2.0
+ * \version 4.0.0-alpha.1
  * \see Field
  * \see SwappableField
  * \see Path
@@ -26,6 +26,8 @@
 #include <queue>
 #include <algorithm>
 #include <iostream>
+#include <stdexcept>
+#include <limits>
 
 namespace sista {
     void Field::clear() {
@@ -37,7 +39,12 @@ namespace sista {
         }
     }
 
-    Field::Field(int width_, int height_): width(width_), height(height_) { // Constructor
+    Field::Field(std::int32_t width_, std::int32_t height_): width(width_), height(height_) { // Constructor
+        if (width_ <= 0 || height_ <= 0 ||
+            width_ > static_cast<int>(std::numeric_limits<std::uint16_t>::max()) + 1 ||
+            height_ > static_cast<int>(std::numeric_limits<std::uint16_t>::max()) + 1) {
+            throw std::invalid_argument("field dimensions must be between 1 and 65536");
+        }
         pawns.resize(height); // Resize the vector
         for (int i = 0; i < height; i++) // For each row
             pawns[i].resize(width); // Resize the vector
@@ -168,7 +175,7 @@ namespace sista {
         resetAnsi(); // Reset the settings for that cell
         std::cout << ' '; // Print a space to clear the cell
     }
-    void Field::cleanCoordinates(unsigned short y, unsigned short x) const { // Clean a cell from the matrix
+    void Field::cleanCoordinates(std::uint16_t y, std::uint16_t x) const { // Clean a cell from the matrix
         Coordinates coordinates(y, x);
         cleanCoordinates(coordinates);
     }
@@ -204,7 +211,7 @@ namespace sista {
         // Removal must take place *before* updating the coordinates, as it is based on these
         pawn->setCoordinates(coordinates);
     }
-    void Field::movePawn(Pawn* pawn, unsigned short y, unsigned short x) { // Move a pawn to the coordinates
+    void Field::movePawn(Pawn* pawn, std::uint16_t y, std::uint16_t x) { // Move a pawn to the coordinates
         Coordinates coordinates_(y, x);
         movePawn(pawn, coordinates_);
     }
@@ -213,7 +220,7 @@ namespace sista {
         Coordinates coordinates_ = pawn->getCoordinates() + coordinates;
         movePawn(pawn, coordinates_);
     }
-    void Field::movePawnBy(Pawn* pawn, unsigned short y, unsigned short x) {
+    void Field::movePawnBy(Pawn* pawn, std::uint16_t y, std::uint16_t x) {
         movePawn(pawn, pawn->getCoordinates().y + y, pawn->getCoordinates().x + x);
     }
 
@@ -221,42 +228,8 @@ namespace sista {
     void Field::movePawnBy(Pawn* pawn, const Coordinates& coordinates, Effect effect) {
         movePawnBy(pawn, coordinates.y, coordinates.x, effect);
     }
-    void Field::movePawnBy(Pawn* pawn, short int y, short int x, Effect effect) {
-        short int y_ = pawn->getCoordinates().y + y;
-        short int x_ = pawn->getCoordinates().x + x;
-        if (!isOutOfBounds(y_, x_)) { // If the coordinates are not out of bounds...
-            movePawn(pawn, y_, x_); // ...no need to apply any effect
-        } else if (effect == Effect::PACMAN) { // If the effect is PACMAN...
-            // ...well, you know how Pac Man works
-            if (x_ < 0) {
-                x_ = width-1-(x_ % width);
-                if (x_ == width)
-                    x_ = width - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-            }
-            if (y_ < 0) {
-                y_ = height-1-(y_ % width);
-                if (y_ == height)
-                    y_ = height -1;
-            } else if (y_ >= height) {
-                y_ %= height;
-            }
-        } else if (effect == Effect::MATRIX) { // If the effect is MATRIX...
-            // ...the coordinates "wrap around" like in a classic C style matrix
-            short int y = y_;
-            short int x = x_;
-            if (x_ < 0) {
-                x_ = width+(x_ % width);
-                y_ = y + (short int)(x / width) - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-                y_ = y + (short int)(x / width);
-            }
-            // This [y_] could lead to a coordinate out of bounds...
-            validateCoordinates(y_, x_); // ...so we need to validate it
-        }
-        movePawn(pawn, y_, x_);
+    void Field::movePawnBy(Pawn* pawn, std::int32_t y, std::int32_t x, Effect effect) {
+        movePawn(pawn, movingByCoordinates(pawn, y, x, effect));
     }
 
     void Field::movePawnFromTo(const Coordinates& coordinates, const Coordinates& newCoordinates) {
@@ -265,7 +238,7 @@ namespace sista {
             throw std::invalid_argument("There is no pawn at the given coordinates.");
         movePawn(pawn, newCoordinates);
     }
-    void Field::movePawnFromTo(unsigned short y, unsigned short x, unsigned short newY, unsigned short newX) {
+    void Field::movePawnFromTo(std::uint16_t y, std::uint16_t x, std::uint16_t newY, std::uint16_t newX) {
         Pawn* pawn = getPawn(y, x);
         if (pawn == nullptr)
             throw std::invalid_argument("There is no pawn at the given coordinates.");
@@ -278,7 +251,7 @@ namespace sista {
         }
         return pawns[coordinates.y][coordinates.x].get(); // Return the pawn at the coordinates
     }
-    Pawn* Field::getPawn(unsigned short y, unsigned short x) const {
+    Pawn* Field::getPawn(std::uint16_t y, std::uint16_t x) const {
         if (isOutOfBounds(y, x)) {
             return nullptr;
         }
@@ -288,30 +261,33 @@ namespace sista {
     bool Field::isOccupied(const Coordinates& coordinates) const {
         return (getPawn(coordinates) != nullptr);
     }
-    bool Field::isOccupied(unsigned short y, unsigned short x) const {
+    bool Field::isOccupied(std::uint16_t y, std::uint16_t x) const {
         return (getPawn(y, x) != nullptr);
     }
-    bool Field::isOccupied(short int y, short int x) const {
-        return (getPawn(y, x) != nullptr);
+    bool Field::isOccupied(std::int32_t y, std::int32_t x) const {
+        if (isOutOfBounds(y, x)) {
+            return false;
+        }
+        return isOccupied(static_cast<std::uint16_t>(y), static_cast<std::uint16_t>(x));
     }
 
     bool Field::isOutOfBounds(const Coordinates& coordinates) const {
         return (coordinates.y >= height || coordinates.x >= width); // Return if the coordinates are out of bounds
     }
-    bool Field::isOutOfBounds(unsigned short y, unsigned short x) const {
+    bool Field::isOutOfBounds(std::uint16_t y, std::uint16_t x) const {
         return  (y >= height || x >= width);
     }
-    bool Field::isOutOfBounds(short int y, short int x) const {
+    bool Field::isOutOfBounds(std::int32_t y, std::int32_t x) const {
         return  (y < 0 || y >= height || x < 0 || x >= width);
     }
 
     bool Field::isFree(const Coordinates& coordinates) const {
         return !(isOutOfBounds(coordinates) || isOccupied(coordinates));
     }
-    bool Field::isFree(unsigned short y, unsigned short x) const {
+    bool Field::isFree(std::uint16_t y, std::uint16_t x) const {
         return !(isOutOfBounds(y, x) || isOccupied(y, x));
     }
-    bool Field::isFree(short int y, short int x) const {
+    bool Field::isFree(std::int32_t y, std::int32_t x) const {
         return !(isOutOfBounds(y, x) || isOccupied(y, x));
     }
 
@@ -322,7 +298,7 @@ namespace sista {
         if (isOccupied(coordinates)) // If the coordinates are occupied
             throw std::invalid_argument("Coordinates are occupied");
     }
-    void Field::validateCoordinates(unsigned short y, unsigned short x) const {
+    void Field::validateCoordinates(std::uint16_t y, std::uint16_t x) const {
         if (isOutOfBounds(y, x))
             throw std::out_of_range("Coordinates are out of bounds");
         if (isOccupied(y, x))
@@ -345,18 +321,18 @@ namespace sista {
     bool Path::operator==(const Path& other) const { // operator== - check if two paths are equal (both begin and end coordinates are the same, ignores priority and pawn)
         return (this->begin == other.begin && this->end == other.end);
     }
-    long long int Path::current_priority = 0; // priority - priority of the current Path
+    std::int64_t Path::current_priority = 0; // priority - priority of the current Path
 
 
-    Coordinates SwappableField::firstInvalidCell(std::map<Coordinates, short int>& pawnsCount_) const { // lowerBound - find the first cell with a value >= value
-        for (std::pair<const Coordinates, short int>& pair : pawnsCount_) {
+    Coordinates SwappableField::firstInvalidCell(std::map<Coordinates, std::int16_t>& pawnsCount_) const { // lowerBound - find the first cell with a value >= value
+        for (std::pair<const Coordinates, std::int16_t>& pair : pawnsCount_) {
             if (pair.second >= 2) // If the cell has 2 or more pawns
                 return pair.first; // Return the coordinates of the cell
         }
         throw std::runtime_error("No invalid cells found");
     }
 
-    SwappableField::SwappableField(int width, int height) : Field(width, height) {
+    SwappableField::SwappableField(std::int32_t width, std::int32_t height) : Field(width, height) {
         pawnsCount.resize(height);
         for (int y = 0; y < height; y++) {
             pawnsCount[y].resize(width);
@@ -394,7 +370,7 @@ namespace sista {
         pawnsCount[oldCoordinates.y][oldCoordinates.x]--;
         pawnsCount[coordinates.y][coordinates.x] = 1;
     }
-    void SwappableField::movePawn(Pawn* pawn, unsigned short y, unsigned short x) { // movePawn - move a pawn to the coordinates
+    void SwappableField::movePawn(Pawn* pawn, std::uint16_t y, std::uint16_t x) { // movePawn - move a pawn to the coordinates
         Coordinates coordinates_(y, x);
         movePawn(pawn, coordinates_);
     }
@@ -405,49 +381,37 @@ namespace sista {
     }
 
     // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
-    Coordinates Field::movingByCoordinates(Pawn* pawn, short int y, short int x) const {
-        return Coordinates(pawn->getCoordinates().y + y, pawn->getCoordinates().x + x);
+    Coordinates Field::movingByCoordinates(Pawn* pawn, std::int32_t y, std::int32_t x) const {
+        const std::int64_t row = static_cast<std::int64_t>(pawn->getCoordinates().y) + y;
+        const std::int64_t column = static_cast<std::int64_t>(pawn->getCoordinates().x) + x;
+        if (row < 0 || row >= height || column < 0 || column >= width)
+            throw std::out_of_range("Movement destination is out of bounds");
+        return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
     }
-    // ℹ️ - The following function calculates coordinates, but does not apply them to the pawns
-    Coordinates Field::movingByCoordinates(Pawn* pawn, short int y, short int x, Effect effect) const {
-        short int y_ = pawn->getCoordinates().y + y;
-        short int x_ = pawn->getCoordinates().x + x;
-        if (!isOutOfBounds(y_, x_)) {
-            return Coordinates(y_, x_);
-        } else if (effect == Effect::PACMAN) {
-            if (x_ < 0) {
-                x_ = width-1-(x_ % width);
-                if (x_ == width)
-                    x_ = width - 1;
-            } else if (x_ >= width) {
-                x_ = abs(x_ % width);
-            }
-            if (y_ < 0) {
-                y_ = height-1-(y_ % width);
-                if (y_ == height)
-                    y_ = height -1;
-            } else if (y_ >= height) {
-                y_ = abs(y_ % height);
-            }
-            return Coordinates(y_, x_);
+    Coordinates Field::movingByCoordinates(Pawn* pawn, std::int32_t y, std::int32_t x, Effect effect) const {
+        std::int64_t row = static_cast<std::int64_t>(pawn->getCoordinates().y) + y;
+        std::int64_t column = static_cast<std::int64_t>(pawn->getCoordinates().x) + x;
+        if (row >= 0 && row < height && column >= 0 && column < width)
+            return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
+
+        if (effect == Effect::PACMAN) {
+            row = ((row % height) + height) % height;
+            column = ((column % width) + width) % width;
         } else if (effect == Effect::MATRIX) {
-            short int y__ = y_;
-            short int x__ = x_;
-            if (x_ < 0) {
-                x_ = width+(x_ % width);
-                y_ = y__ + (short int)(x__ / width) - 1;
-            } else if (x_ >= width) {
-                x_ %= width;
-                y_ = y__ + (short int)(x__ / width);
+            // Floor division carries whole rows, including for negative columns.
+            std::int64_t rows = column / width;
+            column %= width;
+            if (column < 0) {
+                column += width;
+                --rows;
             }
-            // This [y_] could lead to a coordinate out of bounds...
-            if (!isOutOfBounds(y_, x_))
-                return Coordinates(y_, x_);
-            else
-                throw std::range_error("Invalid Coordinates, the movement is not possible");
+            row += rows;
         } else {
             throw std::range_error("Invalid Coordinates, the movement is not possible");
         }
+        if (row < 0 || row >= height || column < 0 || column >= width)
+            throw std::range_error("Invalid Coordinates, the movement is not possible");
+        return Coordinates(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column));
     }
 
     void SwappableField::addPawnToSwap(Pawn* pawn, const Coordinates& destination) { // addPawnToSwap - add a pawn to the pawnsToSwap
@@ -488,7 +452,7 @@ namespace sista {
         pawnsToSwap.insert(path);
     }
     void SwappableField::simulateSwaps() { // simulateSwaps - simulate all the swaps in the pawnsToSwap
-        std::map<Coordinates, short int> endCount; // Count the number of pawns at the begin of the path
+        std::map<Coordinates, std::int16_t> endCount; // Count the number of pawns at the begin of the path
         if (pawnsToSwap.empty()) { // If there are no swaps to simulate,
             return; // ...return
         }

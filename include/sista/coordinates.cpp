@@ -13,20 +13,21 @@
  * 
  *  \author FLAK-ZOSO
  *  \date 2022-2026
- *  \version 3.2.0
+ *  \version 4.0.0-alpha.1
  *  \see Border
  *  \copyright GNU General Public License v3.0
  */
 #include "coordinates.hpp"
+#include <cstdint>
 
 namespace sista {
     Coordinates::Coordinates(): y(0), x(0) {} // Constructor
-    Coordinates::Coordinates(unsigned short y_, unsigned short x_): y(y_), x(x_) {} // Constructor
+    Coordinates::Coordinates(std::uint16_t y_, std::uint16_t x_): y(y_), x(x_) {} // Constructor
 
-    Coordinates Coordinates::fromPair(const std::pair<unsigned short, unsigned short>& p) {
+    Coordinates Coordinates::fromPair(const std::pair<std::uint16_t, std::uint16_t>& p) {
         return Coordinates(p.first, p.second);
     }
-    std::pair<unsigned short, unsigned short> Coordinates::toPair() const {
+    std::pair<std::uint16_t, std::uint16_t> Coordinates::toPair() const {
         return std::make_pair(y, x);
     }
 
@@ -47,7 +48,7 @@ namespace sista {
     Coordinates Coordinates::operator-(const Coordinates& other) const {
         return Coordinates(y - other.y, x - other.x);
     }
-    Coordinates Coordinates::operator*(const unsigned short multiplier) const {
+    Coordinates Coordinates::operator*(const std::uint16_t multiplier) const {
         return Coordinates(y*multiplier, x*multiplier);
     }
     Coordinates Coordinates::operator+=(const Coordinates& other) {
