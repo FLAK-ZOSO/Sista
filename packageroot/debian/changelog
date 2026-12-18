@@ -1,3 +1,11 @@
+sista (4.0.0~alpha.1) unstable; urgency=medium
+
+  * Begin v4 with fixed-width coordinate and movement types.
+  * Fix movement overflow and validate input bounds.
+  * This release is not ABI-compatible with v3.
+
+ -- FLAK-ZOSO <mattia.marchese.2006@gmail.com>  Fri, 18 Dec 2026 13:39:55 +0200
+
 sista (3.2.0) unstable; urgency=medium
 
   * Add hyperlink support to the C API and Python bindings.

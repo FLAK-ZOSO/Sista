@@ -11,33 +11,46 @@ from pathlib import Path
 
 def main() -> int:
     if len(sys.argv) != 2:
-        print("usage: check_release_version.py vMAJOR.MINOR.PATCH[rcN]", file=sys.stderr)
+        print("usage: check_release_version.py vMAJOR.MINOR.PATCH[-alpha.N|rcN]", file=sys.stderr)
         return 2
 
-    match = re.fullmatch(r"v(?P<base>\d+\.\d+\.\d+)(?:rc(?P<rc>\d+))?", sys.argv[1])
+    match = re.fullmatch(r"v(?P<base>\d+\.\d+\.\d+)(?:-alpha\.(?P<alpha>\d+)|rc(?P<rc>\d+))?", sys.argv[1])
     if match is None:
         print(f"Unsupported release tag: {sys.argv[1]}", file=sys.stderr)
         return 1
 
     version = sys.argv[1][1:]
     base = match.group("base")
+    alpha = match.group("alpha")
     rc = match.group("rc")
-    debian_version = f"{base}~rc{rc}" if rc is not None else base
-    rpm_release = f"0.rc{rc}" if rc is not None else "1"
+    if alpha is not None:
+        debian_version = f"{base}~alpha.{alpha}"
+        rpm_release = f"0.alpha.{alpha}"
+    elif rc is not None:
+        debian_version = f"{base}~rc{rc}"
+        rpm_release = f"0.rc{rc}"
+    else:
+        debian_version = base
+        rpm_release = "1"
 
     checks = {
         "include/sista/version.hpp": f'#define SISTA_VERSION "{version}"',
         "python/src/sista/__init__.py": f"__version__ = '{version}'",
         "python/src/sista/__init__.pyi": f"__version__ = '{version}'",
         "Doxyfile": f"PROJECT_NUMBER         = v{version}",
-        "packageroot/rpm/sista.spec": f"Version:        %{{?sista_version}}%{{!?sista_version:{base}}}",
+        "packageroot/rpm/sista.spec": [
+            f"Version:        %{{?sista_version}}%{{!?sista_version:{base}}}",
+            f"Release:        %{{?sista_release}}%{{!?sista_release:{rpm_release}}}%{{?dist}}",
+        ],
         "ReleaseNotes.md": f"## v`{version}`",
     }
     errors = []
     for name, expected in checks.items():
         lines = Path(name).read_text().splitlines()
-        if expected not in lines:
-            errors.append(f"{name}: expected {expected}")
+        expected_lines = expected if isinstance(expected, list) else [expected]
+        for expected_line in expected_lines:
+            if expected_line not in lines:
+                errors.append(f"{name}: expected {expected_line}")
 
     header_lines = Path("include/sista/version.hpp").read_text().splitlines()
     for part, number in zip(("MAJOR", "MINOR", "PATCH"), base.split(".")):

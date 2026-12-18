@@ -7,11 +7,11 @@
  *  \brief Sista version information.
  *  \author FLAK-ZOSO
  *  \date 2022-2026
- *  \version 3.2.0
+ *  \version 4.0.0-alpha.1
  */
-#define SISTA_VERSION "3.2.0"
-#define SISTA_VERSION_MAJOR 3
-#define SISTA_VERSION_MINOR 2
+#define SISTA_VERSION "4.0.0-alpha.1"
+#define SISTA_VERSION_MAJOR 4
+#define SISTA_VERSION_MINOR 0
 #define SISTA_VERSION_PATCH 0
 
 namespace sista {

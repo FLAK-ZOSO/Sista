@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 """Memory-safe and OS-agnostic library for making terminal videogames and animations"""
-__version__ = '3.2.0'
+__version__ = '4.0.0-alpha.1'
 
 # Do NOT import the compiled extension at import-time (keeps metadata reads safe).
 # Lazy-load the private extension module on attribute access.

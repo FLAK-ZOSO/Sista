@@ -12,11 +12,9 @@
  *  bridge to the underlying C++ implementations and allowing for FFI usage
  *  with other programming languages thanks to ABI compatibility.
  *
- *  \note This API is compatible with the C89 standard for maximum ABI stability.
- *
  *  \author FLAK-ZOSO
- *  \date 2025
- *  \version 3.2.0
+ *  \date 2025-2026
+ *  \version 4.0.0-alpha.1
  *  \copyright GNU General Public License v3.0
  */
 #pragma once
