@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-18
+
+### Fixed
+
+- Prevented overflow in pawn movement and cursor coordinate calculations while preserving the v3 ABI.
+- Validated field dimensions in the C API and rejected out-of-range coordinate and movement inputs in the Python bindings.
+
 ## [3.2.0] - 2026-12-17
 
 ### Added

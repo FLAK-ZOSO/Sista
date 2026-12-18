@@ -8,7 +8,7 @@ from typing import Any
 # Type alias used for opaque Python capsules returned by the C extension.
 Capsule = Any
 
-__version__ = '3.2.0'
+__version__ = '3.2.1'
 
 # constants
 F_BLACK: int

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 Name:           sista
-Version:        %{?sista_version}%{!?sista_version:3.2.0}
+Version:        %{?sista_version}%{!?sista_version:3.2.1}
 Release:        %{?sista_release}%{!?sista_release:1}%{?dist}
 # Shared libraries are stripped by install-strip below. Disable automatic
 # debug subpackages rather than failing on an empty debugsource file.
@@ -50,6 +50,10 @@ rmdir --ignore-fail-on-non-empty %{buildroot}%{_sysconfdir} 2>/dev/null || :
 %{_mandir}/man7/sista.7*
 
 %changelog
+* Fri Dec 18 2026 FLAK-ZOSO <mattia.marchese.2006@gmail.com> - 3.2.1-1
+- Fix coordinate arithmetic overflow; validate field dimensions and Python input bounds.
+- Preserve the v3 ABI.
+
 * Thu Dec 17 2026 FLAK-ZOSO <mattia.marchese.2006@gmail.com> - 3.2.0-1
 - Add hyperlink support to the C API and Python bindings.
 

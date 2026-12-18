@@ -25,7 +25,7 @@
  *
  *  \author FLAK-ZOSO
  *  \date 2022-2026
- *  \version 3.2.0
+ *  \version 3.2.1
  *  \copyright GNU General Public License v3.0
  */
 #pragma once

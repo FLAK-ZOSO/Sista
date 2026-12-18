@@ -2,6 +2,10 @@
 
 Here you can find the release notes for each version of `Sista` since `v0.1.0`, with changelog since v`0.7.0`; the newest releases are listed first.
 
+## v`3.2.1`
+
+Patch release. Fixes coordinate arithmetic overflow, validates field dimensions and Python coordinate inputs, and preserves the v3 ABI.
+
 ## v`3.2.0`
 
 Adds hyperlink support to the C API and Python bindings, with documentation and demos.

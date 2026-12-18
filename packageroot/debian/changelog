@@ -1,3 +1,10 @@
+sista (3.2.1) unstable; urgency=medium
+
+  * Fix coordinate arithmetic overflow; validate field dimensions and Python input bounds.
+  * Preserve the v3 ABI.
+
+ -- FLAK-ZOSO <mattia.marchese.2006@gmail.com>  Fri, 18 Dec 2026 13:39:55 +0200
+
 sista (3.2.0) unstable; urgency=medium
 
   * Add hyperlink support to the C API and Python bindings.
