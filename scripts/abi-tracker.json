@@ -1,0 +1,30 @@
+{
+    "Name": "Sista",
+    "Versions": [
+        {
+            "Number": "HEAD",
+            "Installed": "installed/HEAD",
+            "Changelog": "Off"
+        },
+        {
+            "Number": "3.2.0",
+            "Installed": "installed/3.2.0",
+            "Changelog": "Off"
+        },
+        {
+            "Number": "3.1.0",
+            "Installed": "installed/3.1.0",
+            "Changelog": "Off"
+        },
+        {
+            "Number": "3.0.3",
+            "Installed": "installed/3.0.3",
+            "Changelog": "Off"
+        },
+        {
+            "Number": "3.0.2",
+            "Installed": "installed/3.0.2",
+            "Changelog": "Off"
+        }
+    ]
+}
